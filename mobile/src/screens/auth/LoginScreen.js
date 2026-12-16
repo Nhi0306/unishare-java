@@ -45,12 +45,6 @@ export default function LoginScreen({ navigation }) {
     }
   }
 
-  function fillDemoAccount() {
-    setEmail('student@unishare.test');
-    setPassword('password');
-    setError(null);
-  }
-
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
@@ -131,21 +125,6 @@ export default function LoginScreen({ navigation }) {
               <Text style={styles.switchText}>Chưa có tài khoản?</Text>
               <Pressable hitSlop={8} onPress={() => navigation.navigate('Register')}>
                 <Text style={styles.link}>Đăng ký ngay</Text>
-              </Pressable>
-            </View>
-
-            <View style={styles.demoBox}>
-              <View style={styles.demoHeader}>
-                <Ionicons color={colors.primary} name="sparkles-outline" size={16} />
-                <Text style={styles.demoTitle}>Tài khoản demo</Text>
-              </View>
-
-              <Text style={styles.demoText}>
-                student@unishare.test{'\n'}Mật khẩu: password
-              </Text>
-
-              <Pressable hitSlop={8} onPress={fillDemoAccount}>
-                <Text style={styles.demoAction}>Điền tài khoản demo</Text>
               </Pressable>
             </View>
           </View>
@@ -267,36 +246,5 @@ const styles = StyleSheet.create({
     color: colors.primary,
     fontSize: 13,
     fontWeight: '800',
-  },
-  demoBox: {
-    backgroundColor: '#F8FAFC',
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    borderStyle: 'dashed',
-    borderWidth: 1,
-    marginTop: 22,
-    padding: 13,
-  },
-  demoHeader: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 6,
-    marginBottom: 6,
-  },
-  demoTitle: {
-    color: colors.text,
-    fontSize: 12,
-    fontWeight: '800',
-  },
-  demoText: {
-    color: colors.muted,
-    fontSize: 12,
-    lineHeight: 19,
-  },
-  demoAction: {
-    color: colors.primary,
-    fontSize: 12,
-    fontWeight: '800',
-    marginTop: 8,
   },
 });
