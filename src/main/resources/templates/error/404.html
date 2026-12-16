@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Không tìm thấy trang')}"></head>
+<body>
+<div class="auth-layout">
+    <section class="brand-panel">
+        <div class="brand"><div class="brand-icon">U</div>UniShare</div>
+        <div class="brand-content">
+            <div class="eyebrow">404 · Not Found</div>
+            <h1>Trang bạn tìm không tồn tại.</h1>
+            <p>Có thể tài liệu đã bị xóa hoặc đường dẫn không còn hợp lệ.</p>
+        </div>
+        <div class="brand-footer">© <span th:text="${currentYear}">2026</span> UniShare</div>
+    </section>
+
+    <main class="form-panel">
+        <div class="form-box">
+            <div class="mobile-brand">UniShare.</div>
+            <h2>404</h2>
+            <p class="subtitle">Không tìm thấy nội dung bạn yêu cầu.</p>
+            <a class="btn" th:href="@{/dashboard}">← Về trang chủ</a>
+        </div>
+    </main>
+</div>
+</body>
+</html>

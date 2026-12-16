@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Lỗi máy chủ')}"></head>
+<body>
+<div class="auth-layout">
+    <section class="brand-panel">
+        <div class="brand"><div class="brand-icon">U</div>UniShare</div>
+        <div class="brand-content">
+            <div class="eyebrow">500 · Server Error</div>
+            <h1>Đã xảy ra lỗi.</h1>
+            <p>UniShare gặp sự cố khi xử lý yêu cầu. Vui lòng thử lại sau.</p>
+        </div>
+        <div class="brand-footer">© <span th:text="${currentYear}">2026</span> UniShare</div>
+    </section>
+
+    <main class="form-panel">
+        <div class="form-box">
+            <div class="mobile-brand">UniShare.</div>
+            <h2>500</h2>
+            <p class="subtitle">Máy chủ đang gặp sự cố. Vui lòng quay lại sau.</p>
+            <a class="btn" th:href="@{/dashboard}">← Về trang chủ</a>
+        </div>
+    </main>
+</div>
+</body>
+</html>

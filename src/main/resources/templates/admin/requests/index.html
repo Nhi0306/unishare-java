@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Duyệt yêu cầu')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: adminSidebar('requests')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Administration / Manage Requests')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Manage Document Requests</h1>
+                    <p>Quản lý và kiểm duyệt các bài viết tìm kiếm tài liệu của sinh viên.</p>
+                </div>
+            </div>
+
+            <form class="filter-inline" method="get" th:action="@{/admin/requests}">
+                <label for="status">Lọc trạng thái:</label>
+                <select id="status" name="status">
+                    <option value="" th:selected="${statusFilter == ''}">Tất cả yêu cầu</option>
+                    <option value="pending" th:selected="${statusFilter == 'pending'}">Pending</option>
+                    <option value="approved" th:selected="${statusFilter == 'approved'}">Approved</option>
+                    <option value="rejected" th:selected="${statusFilter == 'rejected'}">Rejected</option>
+                </select>
+                <button class="btn btn-sm" type="submit">Apply Filter</button>
+                <a class="btn btn-sm btn-secondary" th:href="@{/admin/requests}">Reset</a>
+            </form>
+
+            <div th:if="${!requests.empty}">
+                <article class="request-item" th:each="req : ${requests.content}">
+                    <div class="request-item-top">
+                        <div>
+                            <div class="request-title" th:text="${req.title}">Tiêu đề</div>
+
+                            <div class="request-meta">
+                                <span><strong>Student:</strong> <span th:text="${req.user.name}">Tên</span></span>
+                                <span><strong>Email:</strong> <span th:text="${req.user.email}">email</span></span>
+                                <span><strong>Category:</strong>
+                                    <span th:text="${req.category != null ? req.category.name : 'Uncategorized'}">Uncategorized</span>
+                                </span>
+                                <span th:text="${#temporals.format(req.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026</span>
+                            </div>
+                        </div>
+
+                        <span th:replace="~{fragments/common :: badge(${req.status})}"></span>
+                    </div>
+
+                    <div class="request-description" th:text="${req.description}">Mô tả</div>
+
+                    <div class="admin-note" th:if="${req.reviewedBy != null}">
+                        Được xử lý bởi <strong th:text="${req.reviewedBy.name}">Admin</strong>
+                        lúc <span th:text="${#temporals.format(req.reviewedAt, 'dd/MM/yyyy HH:mm:ss')}">01/01/2026</span>.
+                    </div>
+
+                    <div class="btn-row mt-3" th:if="${req.status.name() == 'PENDING'}">
+                        <form th:action="@{/admin/requests/{id}/approve(id=${req.id})}" method="post"
+                              onsubmit="return confirm('Bạn có chắc chắn muốn phê duyệt bài viết này?');">
+                            <button class="btn btn-sm btn-approve" type="submit">✓ Approve</button>
+                        </form>
+
+                        <form class="reject-form"
+                              th:action="@{/admin/requests/{id}/reject(id=${req.id})}" method="post"
+                              onsubmit="return confirm('Bạn có chắc chắn muốn từ chối bài viết này?');">
+                            <input type="text" name="admin_note"
+                                   placeholder="Nhập lý do từ chối..." maxlength="1000" required>
+                            <button class="btn btn-sm btn-reject" type="submit">✕ Reject</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-note rejected"
+                         th:if="${req.status.name() == 'REJECTED' and req.adminNote != null}">
+                        <strong>Admin feedback:</strong> <span th:text="${req.adminNote}"></span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty" th:if="${requests.empty}">
+                <h3>Không có yêu cầu nào</h3>
+                <p>Chưa có bài viết nào phù hợp với bộ lọc hiện tại.</p>
+            </div>
+
+            <div th:replace="~{fragments/common :: pager(${requests}, ${pageUrl})}"></div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

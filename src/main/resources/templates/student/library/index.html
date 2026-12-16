@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Thư viện tài liệu')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: studentSidebar('library')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Student Workspace / Document Library')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Document Library</h1>
+                    <p>Khám phá và tải tài liệu học tập từ cộng đồng sinh viên.</p>
+                </div>
+
+                <strong th:text="${documents.totalElements} + ' tài liệu'">0 tài liệu</strong>
+            </div>
+
+            <form class="filter-bar" method="get" th:action="@{/student/library}">
+                <div class="field">
+                    <label for="search">Tìm kiếm</label>
+                    <input id="search" type="text" name="search" th:value="${search}"
+                           placeholder="Tìm kiếm tên tài liệu...">
+                </div>
+
+                <div class="field">
+                    <label for="categoryId">Danh mục</label>
+                    <select id="categoryId" name="category_id">
+                        <option value="">Tất cả danh mục</option>
+                        <option th:each="category : ${categories}"
+                                th:value="${category.id}"
+                                th:selected="${selectedCategoryId != null and category.id == selectedCategoryId}"
+                                th:text="${category.name}">Danh mục</option>
+                    </select>
+                </div>
+
+                <button class="btn" type="submit">Search</button>
+                <a class="btn btn-secondary" th:href="@{/student/library}">Reset</a>
+            </form>
+
+            <div class="document-grid" th:if="${!documents.empty}">
+                <article class="document-card" th:each="doc : ${documents.content}">
+                    <span class="category"
+                          th:text="${doc.category != null ? doc.category.name : 'Chưa phân loại'}">Danh mục</span>
+
+                    <h3 th:text="${doc.title}">Tên tài liệu</h3>
+
+                    <p class="info">
+                        <strong>Người đăng:</strong>
+                        <span th:text="${doc.user != null ? doc.user.name : 'Unknown'}">Unknown</span>
+                    </p>
+                    <p class="info"><strong>File:</strong> <span th:text="${doc.originalName}">file.pdf</span></p>
+                    <p class="info">
+                        <strong>Ngày đăng:</strong>
+                        <span th:text="${#temporals.format(doc.createdAt, 'dd/MM/yyyy')}">01/01/2026</span>
+                    </p>
+                    <p class="info"><strong>Lượt tải:</strong> <span th:text="${doc.downloadCount}">0</span></p>
+
+                    <p class="description" th:if="${doc.description}" th:text="${doc.description}"></p>
+
+                    <div class="download-area">
+                        <a class="btn" th:href="@{/student/library/{id}/download(id=${doc.id})}">
+                            Download Document
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty" th:if="${documents.empty}">
+                <h3>Chưa tìm thấy tài liệu nào.</h3>
+                <p>Hãy thử thay đổi từ khóa hoặc danh mục tìm kiếm.</p>
+            </div>
+
+            <div th:replace="~{fragments/common :: pager(${documents}, ${pageUrl})}"></div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Student Dashboard')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: studentSidebar('dashboard')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Student Workspace / Dashboard')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <section class="welcome">
+                <div class="welcome-label">Student Workspace</div>
+                <h1>Welcome back, <span th:text="${currentUser.name}">bạn</span>!</h1>
+                <p>
+                    Chào mừng bạn quay trở lại UniShare. Hãy khám phá kho tài liệu,
+                    chia sẻ kiến thức và cùng phát triển với cộng đồng sinh viên.
+                </p>
+            </section>
+
+            <section>
+                <div class="section-heading">
+                    <h2>Tổng quan của bạn</h2>
+                    <p>Số liệu tài liệu và yêu cầu gắn với tài khoản của bạn.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Tài liệu của tôi</span>
+                            <div class="stat-icon icon-blue">▦</div>
+                        </div>
+                        <div class="stat-number" th:text="${stats.my_documents}">0</div>
+                        <div class="stat-description">Tài liệu bạn đã đăng tải</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Đang chờ duyệt</span>
+                            <div class="stat-icon icon-orange">◷</div>
+                        </div>
+                        <div class="stat-number" th:text="${stats.pending_documents}">0</div>
+                        <div class="stat-description">Tài liệu chờ Admin kiểm duyệt</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Đã được duyệt</span>
+                            <div class="stat-icon icon-green">✓</div>
+                        </div>
+                        <div class="stat-number" th:text="${stats.approved_documents}">0</div>
+                        <div class="stat-description">Tài liệu đã xuất hiện trong thư viện</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Thư viện UniShare</span>
+                            <div class="stat-icon icon-purple">▤</div>
+                        </div>
+                        <div class="stat-number" th:text="${stats.library_documents}">0</div>
+                        <div class="stat-description">Tài liệu cộng đồng có thể tải</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-heading">
+                    <h2>Quick Actions</h2>
+                    <p>Truy cập nhanh các chức năng học tập và quản lý tài liệu.</p>
+                </div>
+
+                <div class="actions-grid">
+                    <a class="action-card" th:href="@{/student/library}">
+                        <div class="action-icon icon-purple">▤</div>
+                        <h3>Browse Library</h3>
+                        <p>Khám phá và tải xuống các tài liệu học tập được chia sẻ bởi cộng đồng sinh viên.</p>
+                        <span class="action-link">Explore library →</span>
+                    </a>
+
+                    <a class="action-card" th:href="@{/student/documents/create}">
+                        <div class="action-icon icon-blue">＋</div>
+                        <h3>Upload Document</h3>
+                        <p>Chia sẻ giáo trình, bài giảng, đề thi và tài liệu học tập của bạn.</p>
+                        <span class="action-link">Upload document →</span>
+                    </a>
+
+                    <a class="action-card" th:href="@{/student/documents}">
+                        <div class="action-icon icon-green">✓</div>
+                        <h3>My Documents</h3>
+                        <p>Theo dõi các tài liệu bạn đã tải và trạng thái phê duyệt.</p>
+                        <span class="action-link">Manage documents →</span>
+                    </a>
+
+                    <a class="action-card" th:href="@{/student/requests}">
+                        <div class="action-icon icon-orange">⌕</div>
+                        <h3>Find Documents</h3>
+                        <p>Xem các bài viết tìm kiếm tài liệu đã được Admin phê duyệt.</p>
+                        <span class="action-link">Explore requests →</span>
+                    </a>
+                </div>
+            </section>
+
+            <section th:if="${!#lists.isEmpty(recentDocuments)}">
+                <div class="section-heading">
+                    <h2>Tài liệu gần đây của bạn</h2>
+                    <p>Trạng thái kiểm duyệt mới nhất cho tài liệu bạn đã gửi.</p>
+                </div>
+
+                <div class="doc-list">
+                    <article class="doc-row" th:each="doc : ${recentDocuments}">
+                        <div class="doc-row-main">
+                            <h3 th:text="${doc.title}">Tên tài liệu</h3>
+                            <div class="doc-meta">
+                                <span th:text="${doc.category != null ? doc.category.name : 'Chưa phân loại'}">Danh mục</span>
+                                <span th:text="${#temporals.format(doc.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026</span>
+                                <span th:text="${doc.originalName}">file.pdf</span>
+                            </div>
+                        </div>
+                        <div class="doc-row-side">
+                            <span th:replace="~{fragments/common :: badge(${doc.status})}"></span>
+                            <a class="btn btn-sm btn-secondary" th:href="@{/student/documents}">Xem tất cả</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="request-section">
+                <div class="section-heading">
+                    <h2>Document Requests</h2>
+                    <p>Kết nối sinh viên thông qua nhu cầu tìm kiếm và chia sẻ tài liệu.</p>
+                </div>
+
+                <div class="request-grid">
+                    <a class="request-card-link" th:href="@{/student/requests}">
+                        <div class="request-card-icon">⌕</div>
+                        <div class="request-card-content">
+                            <h3>Find Documents</h3>
+                            <p>Xem các yêu cầu tài liệu đã được duyệt.</p>
+                        </div>
+                    </a>
+
+                    <a class="request-card-link" th:href="@{/student/requests/create}">
+                        <div class="request-card-icon">＋</div>
+                        <div class="request-card-content">
+                            <h3>Create Request</h3>
+                            <p>Đăng yêu cầu tìm tài liệu mới.</p>
+                        </div>
+                    </a>
+
+                    <a class="request-card-link" th:href="@{/student/my-requests}">
+                        <div class="request-card-icon">☰</div>
+                        <div class="request-card-content">
+                            <h3>My Requests</h3>
+                            <p>Theo dõi trạng thái các bài viết của bạn.</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <div class="bottom-note">
+                <div class="note-icon">★</div>
+                <div>
+                    <strong>Share knowledge, grow together.</strong>
+                    <p>Mỗi tài liệu bạn chia sẻ có thể giúp một sinh viên khác học tốt hơn.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

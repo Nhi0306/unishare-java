@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Tạo yêu cầu')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: studentSidebar('create-request')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Student Workspace / Create Request')}"></div>
+
+        <div class="content">
+            <div class="page-heading">
+                <div>
+                    <h1>Create a Document Request</h1>
+                    <p>Đăng yêu cầu tìm tài liệu để nhận sự hỗ trợ từ cộng đồng sinh viên UniShare.</p>
+                </div>
+
+                <a class="btn btn-secondary" th:href="@{/student/dashboard}">← Back to Dashboard</a>
+            </div>
+
+            <div class="form-card">
+                <div class="info">
+                    <strong>Thông tin kiểm duyệt:</strong>
+                    Sau khi gửi, bài viết sẽ ở trạng thái chờ Admin phê duyệt.
+                    Chỉ những bài viết được duyệt mới xuất hiện công khai.
+                </div>
+
+                <form th:action="@{/student/requests}" th:object="${form}" method="post">
+                    <div class="alert alert-error" th:if="${#fields.hasAnyErrors()}">
+                        <strong>Vui lòng kiểm tra lại thông tin:</strong>
+                        <ul class="mb-0">
+                            <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
+                        </ul>
+                    </div>
+
+                    <div class="field">
+                        <label for="title">Request Title <span class="error">*</span></label>
+                        <input id="title" type="text" th:field="*{title}"
+                               placeholder="Ví dụ: Tìm tài liệu môn Xử lý tín hiệu số" maxlength="255">
+                        <div class="hint">Viết tiêu đề ngắn gọn, thể hiện rõ tài liệu bạn cần tìm.</div>
+                        <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="categoryId">Document Category</label>
+                        <select id="categoryId" th:field="*{categoryId}">
+                            <option value="">-- Select a category --</option>
+                            <option th:each="category : ${categories}"
+                                    th:value="${category.id}"
+                                    th:text="${category.name}">Danh mục</option>
+                        </select>
+                        <div class="error" th:if="${#fields.hasErrors('categoryId')}"
+                             th:errors="*{categoryId}"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="description">Request Description <span class="error">*</span></label>
+                        <textarea id="description" th:field="*{description}" maxlength="3000"
+                                  placeholder="Mô tả chi tiết tài liệu bạn đang cần: tên môn học, chương, nội dung, định dạng tài liệu mong muốn..."></textarea>
+                        <div class="hint">Tối đa 3000 ký tự. Mô tả càng rõ thì cộng đồng càng dễ hỗ trợ bạn.</div>
+                        <div class="error" th:if="${#fields.hasErrors('description')}"
+                             th:errors="*{description}"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a class="btn btn-secondary" th:href="@{/student/dashboard}">Cancel</a>
+                        <button class="btn" type="submit">Submit Request →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

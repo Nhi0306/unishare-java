@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Tài liệu của tôi')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: studentSidebar('documents')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Student Workspace / My Documents')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <div class="page-heading">
+                <div>
+                    <h1>My Documents</h1>
+                    <p>Quản lý tài liệu bạn đã chia sẻ và theo dõi trạng thái duyệt.</p>
+                </div>
+
+                <div class="btn-row">
+                    <a class="btn btn-secondary" th:href="@{/student/dashboard}">← Dashboard</a>
+                    <a class="btn" th:href="@{/student/documents/create}">+ Upload Document</a>
+                </div>
+            </div>
+
+            <div class="doc-list" th:if="${!documents.empty}">
+                <article class="doc-row" th:each="doc : ${documents.content}">
+                    <div class="doc-row-main">
+                        <h3 th:text="${doc.title}">Tên tài liệu</h3>
+                        <div class="doc-meta">
+                            <span>
+                                <strong>Danh mục:</strong>
+                                <span th:text="${doc.category != null ? doc.category.name : 'Chưa phân loại'}">Chưa phân loại</span>
+                            </span>
+                            <span><strong>File:</strong> <span th:text="${doc.originalName}">file.pdf</span></span>
+                            <span><strong>Ngày đăng:</strong>
+                                <span th:text="${#temporals.format(doc.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026</span>
+                            </span>
+                            <span><strong>Lượt tải:</strong> <span th:text="${doc.downloadCount}">0</span></span>
+                        </div>
+
+                        <div class="admin-note" th:if="${doc.status.name() == 'PENDING'}">
+                            Tài liệu đang chờ Admin kiểm duyệt.
+                        </div>
+                        <div class="admin-note" th:if="${doc.status.name() == 'REJECTED'}">
+                            Tài liệu đã bị từ chối.
+                            <span th:if="${doc.reviewedBy != null}"
+                                  th:text="'Người xử lý: ' + ${doc.reviewedBy.name} + '.'"></span>
+                        </div>
+                    </div>
+
+                    <div class="doc-row-side">
+                        <span th:replace="~{fragments/common :: badge(${doc.status})}"></span>
+                        <a class="btn btn-sm btn-secondary"
+                           th:if="${doc.status.name() == 'APPROVED'}"
+                           th:href="@{/student/library/{id}/download(id=${doc.id})}">
+                            Tải xuống
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty" th:if="${documents.empty}">
+                <h3>Bạn chưa đăng tải tài liệu nào.</h3>
+                <p>Hãy chia sẻ tài liệu đầu tiên với cộng đồng UniShare!</p>
+                <a class="btn mt-3" th:href="@{/student/documents/create}">+ Upload Document</a>
+            </div>
+
+            <div th:replace="~{fragments/common :: pager(${documents}, ${pageUrl})}"></div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

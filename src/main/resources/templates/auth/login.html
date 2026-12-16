@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Đăng nhập')}"></head>
+<body>
+<div class="auth-layout">
+
+    <section class="brand-panel">
+        <div class="brand">
+            <div class="brand-icon">U</div>
+            UniShare
+        </div>
+
+        <div class="brand-content">
+            <div class="eyebrow">Your academic community</div>
+            <h1>Learn together.<br>Grow together.</h1>
+            <p>
+                Khám phá, chia sẻ và kết nối tri thức.
+                Một không gian học tập dành cho cộng đồng sinh viên.
+            </p>
+
+            <div class="feature"><span>✓</span> Chia sẻ tài liệu học tập dễ dàng</div>
+            <div class="feature"><span>✓</span> Khám phá kho tài liệu cộng đồng</div>
+            <div class="feature"><span>✓</span> Kết nối và học tập cùng nhau</div>
+        </div>
+
+        <div class="brand-footer">
+            © <span th:text="${currentYear}">2026</span> UniShare. All rights reserved.
+        </div>
+    </section>
+
+    <main class="form-panel">
+        <div class="form-box">
+            <div class="mobile-brand">UniShare.</div>
+
+            <h2>Welcome back</h2>
+            <p class="subtitle">Đăng nhập để tiếp tục hành trình học tập của bạn.</p>
+
+            <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+            <div class="alert alert-info" th:if="${notice}" th:text="${notice}"></div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email" name="email"
+                           placeholder="name@example.com" autocomplete="email" required autofocus>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input id="password" class="password-input" type="password" name="password"
+                               placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password"
+                                onclick="togglePassword('password', this)">Show</button>
+                    </div>
+                </div>
+
+                <button class="submit-btn" type="submit">Sign in to UniShare →</button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account?
+                <a th:href="@{/register}">Create an account</a>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    function togglePassword(id, button) {
+        const input = document.getElementById(id);
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        button.textContent = isPassword ? 'Hide' : 'Show';
+    }
+</script>
+</body>
+</html>

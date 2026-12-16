@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Tìm tài liệu')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: studentSidebar('requests')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Student Workspace / Find Documents')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Find Documents</h1>
+                    <p>
+                        Khám phá những tài liệu mà các sinh viên khác đang tìm kiếm.
+                        Bạn có thể giúp họ bằng cách chia sẻ tài liệu.
+                    </p>
+                </div>
+
+                <a class="btn" th:href="@{/student/requests/create}">+ Create Request</a>
+            </div>
+
+            <div th:if="${!requests.empty}">
+                <article class="request-item" th:each="req : ${requests.content}">
+                    <div class="request-item-top">
+                        <div>
+                            <div class="request-title" th:text="${req.title}">Tiêu đề</div>
+                            <div class="request-meta">
+                                <span th:text="'👤 ' + ${req.user != null ? req.user.name : 'Unknown'}">User</span>
+                                <span th:text="${req.category != null ? req.category.name : 'Chưa phân loại'}">Danh mục</span>
+                                <span th:text="'📅 ' + ${#temporals.format(req.createdAt, 'dd/MM/yyyy')}">01/01/2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="request-description" th:text="${req.description}">Mô tả</div>
+                </article>
+            </div>
+
+            <div class="empty" th:if="${requests.empty}">
+                <h3>Chưa có yêu cầu tìm tài liệu nào</h3>
+                <p>Hãy là người đầu tiên tạo yêu cầu tìm tài liệu.</p>
+                <a class="btn mt-3" th:href="@{/student/requests/create}">Create Request</a>
+            </div>
+
+            <div th:replace="~{fragments/common :: pager(${requests}, ${pageUrl})}"></div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

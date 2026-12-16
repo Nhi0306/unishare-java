@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | UniShare'">UniShare</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<!-- ===================== SIDEBAR SINH VIEN ===================== -->
+<aside class="sidebar" th:fragment="studentSidebar(active)">
+    <a class="logo" th:href="@{/student/dashboard}">
+        <span class="logo-icon">U</span>
+        <span>UniShare</span>
+    </a>
+
+    <div class="menu-group">
+        <div class="menu-label">Main menu</div>
+
+        <a class="nav-link" th:classappend="${active == 'dashboard'} ? ' active'"
+           th:href="@{/student/dashboard}">
+            <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </a>
+
+        <a class="nav-link" th:classappend="${active == 'library'} ? ' active'"
+           th:href="@{/student/library}">
+            <span class="nav-icon">▤</span><span>Thư viện tài liệu</span>
+        </a>
+    </div>
+
+    <div class="menu-group">
+        <div class="menu-label">Tài liệu của tôi</div>
+
+        <a class="nav-link" th:classappend="${active == 'upload'} ? ' active'"
+           th:href="@{/student/documents/create}">
+            <span class="nav-icon">＋</span><span>Đăng tài liệu</span>
+        </a>
+
+        <a class="nav-link" th:classappend="${active == 'documents'} ? ' active'"
+           th:href="@{/student/documents}">
+            <span class="nav-icon">▦</span><span>Tài liệu của tôi</span>
+        </a>
+    </div>
+
+    <div class="menu-group">
+        <div class="menu-label">Yêu cầu tài liệu</div>
+
+        <a class="nav-link" th:classappend="${active == 'requests'} ? ' active'"
+           th:href="@{/student/requests}">
+            <span class="nav-icon">⌕</span><span>Tìm tài liệu</span>
+        </a>
+
+        <a class="nav-link" th:classappend="${active == 'create-request'} ? ' active'"
+           th:href="@{/student/requests/create}">
+            <span class="nav-icon">✎</span><span>Tạo yêu cầu</span>
+        </a>
+
+        <a class="nav-link" th:classappend="${active == 'my-requests'} ? ' active'"
+           th:href="@{/student/my-requests}">
+            <span class="nav-icon">☰</span><span>Yêu cầu của tôi</span>
+        </a>
+    </div>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-user">
+            <div class="avatar" th:text="${currentUser != null ? currentUser.initial : 'U'}">U</div>
+            <div>
+                <div class="sidebar-user-name"
+                     th:text="${currentUser != null ? currentUser.name : 'Sinh viên'}">Sinh viên</div>
+                <div class="sidebar-user-role">Student Account</div>
+            </div>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="logout-btn" type="submit">
+                <span class="nav-icon">⎋</span><span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- ===================== SIDEBAR QUAN TRI ===================== -->
+<aside class="sidebar" th:fragment="adminSidebar(active)">
+    <a class="logo" th:href="@{/admin/dashboard}">
+        <span class="logo-icon">U</span>
+        <span>UniShare</span>
+    </a>
+
+    <div class="menu-group">
+        <div class="menu-label">Administration</div>
+
+        <a class="nav-link" th:classappend="${active == 'dashboard'} ? ' active'"
+           th:href="@{/admin/dashboard}">
+            <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </a>
+
+        <a class="nav-link" th:classappend="${active == 'documents'} ? ' active'"
+           th:href="@{/admin/documents}">
+            <span class="nav-icon">▦</span><span>Duyệt tài liệu</span>
+        </a>
+
+        <a class="nav-link" th:classappend="${active == 'requests'} ? ' active'"
+           th:href="@{/admin/requests}">
+            <span class="nav-icon">✎</span><span>Duyệt yêu cầu</span>
+        </a>
+    </div>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-user">
+            <div class="avatar" th:text="${currentUser != null ? currentUser.initial : 'A'}">A</div>
+            <div>
+                <div class="sidebar-user-name"
+                     th:text="${currentUser != null ? currentUser.name : 'Quản trị viên'}">Quản trị viên</div>
+                <div class="sidebar-user-role">Administrator</div>
+            </div>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="logout-btn" type="submit">
+                <span class="nav-icon">⎋</span><span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- ===================== TOPBAR ===================== -->
+<header class="topbar" th:fragment="topbar(title)">
+    <div class="breadcrumb" th:text="${title}">UniShare</div>
+
+    <div class="user-info">
+        <div class="avatar" th:text="${currentUser != null ? currentUser.initial : 'U'}">U</div>
+        <div>
+            <div class="user-name" th:text="${currentUser != null ? currentUser.name : ''}">User</div>
+            <div class="user-role" th:text="${isAdmin} ? 'Administrator' : 'Student Account'">Student Account</div>
+        </div>
+    </div>
+</header>
+
+<!-- ===================== FLASH ===================== -->
+<div th:fragment="flash" class="flash-stack">
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-warning" th:if="${warning}" th:text="${warning}"></div>
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+    <div class="alert alert-info" th:if="${notice}" th:text="${notice}"></div>
+</div>
+
+<!-- ===================== STATUS BADGE ===================== -->
+<span th:fragment="badge(status)" class="badge"
+      th:with="code=${status.name()}"
+      th:classappend="${code == 'APPROVED'} ? ' approved' : (${code == 'REJECTED'} ? ' rejected' : ' pending')"
+      th:text="${code == 'APPROVED'} ? 'Đã duyệt' : (${code == 'REJECTED'} ? 'Bị từ chối' : 'Chờ duyệt')">Chờ duyệt</span>
+
+<!-- ===================== PAGINATION ===================== -->
+<div th:fragment="pager(page, pageUrl)" class="pagination" th:if="${page.totalPages > 1}">
+    <a class="page-btn" th:if="${page.hasPrevious()}"
+       th:href="${pageUrl + 'page=' + page.number}">‹ Trước</a>
+
+    <a class="page-btn"
+       th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+       th:if="${i != page.number}"
+       th:href="${pageUrl + 'page=' + (i + 1)}"
+       th:text="${i + 1}">1</a>
+
+    <span class="page-btn active"
+          th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+          th:if="${i == page.number}"
+          th:text="${i + 1}">1</span>
+
+    <a class="page-btn" th:if="${page.hasNext()}"
+       th:href="${pageUrl + 'page=' + (page.number + 2)}">Sau ›</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Admin Dashboard')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: adminSidebar('dashboard')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Administration / Dashboard')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <section class="welcome">
+                <div class="welcome-label">Administrator Workspace</div>
+                <h1>Welcome back, <span th:text="${currentUser.name}">Admin</span>!</h1>
+                <p>
+                    Quản lý hệ thống UniShare, theo dõi hoạt động và kiểm duyệt
+                    tài liệu do sinh viên chia sẻ.
+                </p>
+            </section>
+
+            <section>
+                <div class="section-heading">
+                    <h2>System Overview</h2>
+                    <p>Tổng quan dữ liệu hiện tại của UniShare.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total Students</span>
+                            <div class="stat-icon icon-blue">👤</div>
+                        </div>
+                        <div class="stat-number" th:text="${stats.totalStudents}">0</div>
+                        <div class="stat-description">Tài khoản sinh viên đã đăng ký</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total Documents</span>
+                            <div class="stat-icon icon-purple">▦</div>
+                        </div>
+                        <div class="stat-number" th:text="${stats.totalDocuments}">0</div>
+                        <div class="stat-description">Tài liệu đã tải lên UniShare</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Pending Documents</span>
+                            <div class="stat-icon icon-orange">◷</div>
+                        </div>
+                        <div class="stat-number" th:text="${stats.pendingDocuments}">0</div>
+                        <div class="stat-description">Đang chờ Admin kiểm duyệt</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Pending Requests</span>
+                            <div class="stat-icon icon-green">✎</div>
+                        </div>
+                        <div class="stat-number" th:text="${stats.pendingRequests}">0</div>
+                        <div class="stat-description">Yêu cầu tìm tài liệu chờ duyệt</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-heading">
+                    <h2>Management Center</h2>
+                    <p>Truy cập các công cụ quản trị hệ thống.</p>
+                </div>
+
+                <div class="management-card">
+                    <div class="management-content">
+                        <div>
+                            <h3>Document Management</h3>
+                            <p>
+                                Xem, kiểm tra, phê duyệt hoặc từ chối tài liệu
+                                được sinh viên đăng tải. Khóa duyệt đảm bảo mỗi tài liệu
+                                chỉ được xử lý bởi một Admin duy nhất.
+                            </p>
+                        </div>
+
+                        <div class="btn-row">
+                            <a class="manage-btn" th:href="@{/admin/documents}">Manage Documents →</a>
+                            <a class="manage-btn purple" th:href="@{/admin/requests}">Manage Requests →</a>
+                        </div>
+                    </div>
+
+                    <div class="pending-note">
+                        Hiện có <strong th:text="${stats.pendingDocuments}">0</strong>
+                        tài liệu và <strong th:text="${stats.pendingRequests}">0</strong>
+                        yêu cầu đang chờ Admin kiểm duyệt.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

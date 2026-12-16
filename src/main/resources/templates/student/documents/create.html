@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Đăng tài liệu')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: studentSidebar('upload')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Student Workspace / Upload Document')}"></div>
+
+        <div class="content">
+            <div class="page-heading">
+                <div>
+                    <h1>Upload Document</h1>
+                    <p>Chia sẻ tài liệu học tập của bạn với cộng đồng sinh viên.</p>
+                </div>
+
+                <a class="btn btn-secondary" th:href="@{/student/dashboard}">← Back to Dashboard</a>
+            </div>
+
+            <div class="form-card">
+                <div class="info">
+                    Tài liệu sau khi gửi sẽ ở trạng thái <strong>chờ duyệt</strong>.
+                    Chỉ tài liệu được Admin phê duyệt mới xuất hiện trong thư viện.
+                </div>
+
+                <form th:action="@{/student/documents}" th:object="${form}"
+                      method="post" enctype="multipart/form-data">
+
+                    <div class="field">
+                        <label for="title">Document Title *</label>
+                        <input id="title" type="text" th:field="*{title}"
+                               placeholder="Enter document title">
+                        <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="description">Description</label>
+                        <textarea id="description" th:field="*{description}"
+                                  placeholder="Describe your document..."></textarea>
+                        <div class="error" th:if="${#fields.hasErrors('description')}"
+                             th:errors="*{description}"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="categoryId">Category</label>
+                        <select id="categoryId" th:field="*{categoryId}">
+                            <option value="">-- Select category --</option>
+                            <option th:each="category : ${categories}"
+                                    th:value="${category.id}"
+                                    th:text="${category.name}">Category</option>
+                        </select>
+                        <div class="error" th:if="${#fields.hasErrors('categoryId')}"
+                             th:errors="*{categoryId}"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="document">Select Document *</label>
+                        <input id="document" type="file" name="document"
+                               accept=".pdf,.doc,.docx,.ppt,.pptx">
+                        <p class="hint">Supported formats: PDF, DOC, DOCX, PPT, PPTX. Maximum size: 20 MB.</p>
+                        <div class="error" th:if="${#fields.hasErrors('document')}"
+                             th:errors="*{document}"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a class="btn btn-secondary" th:href="@{/student/documents}">Cancel</a>
+                        <button class="btn" type="submit">Upload Document</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Đăng ký')}"></head>
+<body>
+<div class="auth-layout">
+
+    <section class="brand-panel">
+        <div class="brand">
+            <div class="brand-icon">U</div>
+            UniShare
+        </div>
+
+        <div class="brand-content">
+            <div class="eyebrow">Join the community</div>
+            <h1>Start sharing.<br>Keep learning.</h1>
+            <p>
+                Tạo tài khoản miễn phí để chia sẻ tài liệu,
+                tìm kiếm học liệu và kết nối với cộng đồng sinh viên UniShare.
+            </p>
+
+            <div class="feature"><span>✓</span> Kho tài liệu phong phú, được kiểm duyệt</div>
+            <div class="feature"><span>✓</span> Gửi yêu cầu tìm tài liệu nhanh chóng</div>
+            <div class="feature"><span>✓</span> Đồng bộ với ứng dụng di động UniShare</div>
+        </div>
+
+        <div class="brand-footer">
+            © <span th:text="${currentYear}">2026</span> UniShare. All rights reserved.
+        </div>
+    </section>
+
+    <main class="form-panel">
+        <div class="form-box">
+            <div class="mobile-brand">UniShare.</div>
+
+            <h2>Create account</h2>
+            <p class="subtitle">Chỉ mất một phút để bắt đầu chia sẻ tri thức.</p>
+
+            <form th:action="@{/register}" th:object="${form}" method="post">
+                <div class="field">
+                    <label for="name">Họ và tên</label>
+                    <input id="name" type="text" th:field="*{name}"
+                           placeholder="Nguyễn Văn A" autocomplete="name" required autofocus>
+                    <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" th:field="*{email}"
+                           placeholder="name@example.com" autocomplete="email" required>
+                    <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Mật khẩu</label>
+                    <input id="password" type="password" th:field="*{password}"
+                           placeholder="Ít nhất 8 ký tự" autocomplete="new-password" required>
+                    <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="passwordConfirmation">Xác nhận mật khẩu</label>
+                    <input id="passwordConfirmation" type="password" th:field="*{passwordConfirmation}"
+                           placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+                    <div class="error" th:if="${#fields.hasErrors('passwordConfirmation')}"
+                         th:errors="*{passwordConfirmation}"></div>
+                </div>
+
+                <button class="submit-btn" type="submit">Create my account →</button>
+            </form>
+
+            <div class="auth-footer">
+                Đã có tài khoản?
+                <a th:href="@{/login}">Sign in</a>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

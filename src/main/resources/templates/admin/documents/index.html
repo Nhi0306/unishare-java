@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Duyệt tài liệu')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: adminSidebar('documents')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Administration / Manage Documents')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Manage Documents</h1>
+                    <p>Quản lý và phê duyệt tài liệu sinh viên.</p>
+                </div>
+
+                <strong th:text="'Tổng: ' + ${documents.totalElements} + ' tài liệu'">Tổng: 0 tài liệu</strong>
+            </div>
+
+            <form class="filter-inline" method="get" th:action="@{/admin/documents}">
+                <label for="status">Lọc trạng thái:</label>
+                <select id="status" name="status">
+                    <option value="" th:selected="${statusFilter == ''}">Tất cả tài liệu</option>
+                    <option value="pending" th:selected="${statusFilter == 'pending'}">Đang chờ duyệt</option>
+                    <option value="approved" th:selected="${statusFilter == 'approved'}">Đã phê duyệt</option>
+                    <option value="rejected" th:selected="${statusFilter == 'rejected'}">Đã từ chối</option>
+                </select>
+                <button class="btn btn-sm" type="submit">Apply Filter</button>
+                <a class="btn btn-sm btn-secondary" th:href="@{/admin/documents}">Reset</a>
+            </form>
+
+            <div class="alert alert-info">
+                <strong>Khóa duyệt:</strong>
+                nếu nhiều Admin cùng bấm duyệt, chỉ một người duyệt thành công.
+                Những người đến sau sẽ thấy tài liệu đã được xử lý bởi Admin trước đó.
+            </div>
+
+            <div th:if="${!documents.empty}">
+                <article class="doc-row" th:each="doc : ${documents.content}">
+                    <div class="doc-row-main">
+                        <h3 th:text="${doc.title}">Tên tài liệu</h3>
+
+                        <div class="doc-meta">
+                            <span><strong>Student:</strong>
+                                <span th:text="${doc.user != null ? doc.user.name : 'Unknown'}">Unknown</span>
+                            </span>
+                            <span><strong>Email:</strong>
+                                <span th:text="${doc.user != null ? doc.user.email : 'Unknown'}">Unknown</span>
+                            </span>
+                            <span><strong>Category:</strong>
+                                <span th:text="${doc.category != null ? doc.category.name : 'Chưa phân loại'}">Chưa phân loại</span>
+                            </span>
+                            <span><strong>File:</strong> <span th:text="${doc.originalName}">file.pdf</span></span>
+                            <span><strong>Upload:</strong>
+                                <span th:text="${#temporals.format(doc.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026</span>
+                            </span>
+                            <span><strong>Lượt tải:</strong> <span th:text="${doc.downloadCount}">0</span></span>
+                        </div>
+
+                        <p class="request-description" th:if="${doc.description}" th:text="${doc.description}"></p>
+
+                        <div class="admin-note" th:if="${doc.reviewedBy != null}">
+                            Được xử lý bởi <strong th:text="${doc.reviewedBy.name}">Admin</strong>
+                            lúc <span th:text="${#temporals.format(doc.reviewedAt, 'dd/MM/yyyy HH:mm:ss')}">01/01/2026</span>.
+                        </div>
+                    </div>
+
+                    <div class="doc-row-side">
+                        <span th:replace="~{fragments/common :: badge(${doc.status})}"></span>
+
+                        <div class="btn-row">
+                            <a class="btn btn-sm btn-secondary"
+                               th:href="@{/admin/documents/{id}/download(id=${doc.id})}">
+                                Download
+                            </a>
+
+                            <form th:if="${doc.status.name() == 'PENDING'}"
+                                  th:action="@{/admin/documents/{id}/approve(id=${doc.id})}" method="post">
+                                <button class="btn btn-sm btn-approve" type="submit">Approve</button>
+                            </form>
+
+                            <form th:if="${doc.status.name() == 'PENDING'}"
+                                  th:action="@{/admin/documents/{id}/reject(id=${doc.id})}" method="post"
+                                  onsubmit="return confirm('Bạn có chắc muốn từ chối tài liệu này?');">
+                                <button class="btn btn-sm btn-reject" type="submit">Reject</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty" th:if="${documents.empty}">
+                <h3>Chưa có tài liệu nào.</h3>
+                <p>Hiện tại chưa có sinh viên đăng tải tài liệu phù hợp bộ lọc.</p>
+            </div>
+
+            <div th:replace="~{fragments/common :: pager(${documents}, ${pageUrl})}"></div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

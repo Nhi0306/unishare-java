@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Yêu cầu của tôi')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: studentSidebar('my-requests')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Student Workspace / My Requests')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <div class="page-heading">
+                <div>
+                    <h1>My Requests</h1>
+                    <p>Theo dõi các bài viết tìm tài liệu bạn đã đăng.</p>
+                </div>
+
+                <a class="btn" th:href="@{/student/requests/create}">+ Create Request</a>
+            </div>
+
+            <div th:if="${!requests.empty}">
+                <article class="request-item" th:each="req : ${requests.content}">
+                    <div class="request-item-top">
+                        <div>
+                            <div class="request-title" th:text="${req.title}">Tiêu đề</div>
+                            <div class="request-meta">
+                                <span th:text="${#temporals.format(req.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026</span>
+                                <span th:text="${req.category != null ? req.category.name : 'Chưa phân loại'}">Danh mục</span>
+                            </div>
+                        </div>
+
+                        <span th:replace="~{fragments/common :: badge(${req.status})}"></span>
+                    </div>
+
+                    <div class="request-description" th:text="${req.description}">Mô tả</div>
+
+                    <div class="admin-note rejected"
+                         th:if="${req.status.name() == 'REJECTED' and req.adminNote != null}">
+                        <strong>Admin feedback:</strong> <span th:text="${req.adminNote}"></span>
+                    </div>
+
+                    <div class="admin-note" th:if="${req.status.name() == 'PENDING'}">
+                        Bài viết đang chờ Admin kiểm duyệt.
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty" th:if="${requests.empty}">
+                <h3>Bạn chưa tạo yêu cầu nào</h3>
+                <p>Hãy tạo bài viết đầu tiên để tìm tài liệu bạn cần.</p>
+                <a class="btn mt-3" th:href="@{/student/requests/create}">Create Request</a>
+            </div>
+
+            <div th:replace="~{fragments/common :: pager(${requests}, ${pageUrl})}"></div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

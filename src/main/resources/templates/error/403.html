@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Không có quyền truy cập')}"></head>
+<body>
+<div class="auth-layout">
+    <section class="brand-panel">
+        <div class="brand"><div class="brand-icon">U</div>UniShare</div>
+        <div class="brand-content">
+            <div class="eyebrow">403 · Forbidden</div>
+            <h1>Bạn không có quyền truy cập.</h1>
+            <p>Trang này chỉ dành cho tài khoản có vai trò phù hợp.</p>
+        </div>
+        <div class="brand-footer">© <span th:text="${currentYear}">2026</span> UniShare</div>
+    </section>
+
+    <main class="form-panel">
+        <div class="form-box">
+            <div class="mobile-brand">UniShare.</div>
+            <h2>403</h2>
+            <p class="subtitle">Bạn không có quyền truy cập chức năng này.</p>
+            <a class="btn" th:href="@{/dashboard}">← Về trang chủ</a>
+        </div>
+    </main>
+</div>
+</body>
+</html>
