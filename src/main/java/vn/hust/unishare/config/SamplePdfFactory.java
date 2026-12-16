@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Sinh mot file PDF toi gian cho du lieu mau, giong SampleContentSeeder
- * cua ban Laravel (khong can commit file nhi phan vao repository).
+ * Sinh mot file PDF toi gian cho du lieu mau. Khong can commit file nhi phan
+ * vao repository.
  */
 public final class SamplePdfFactory {
 

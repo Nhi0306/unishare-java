@@ -12,7 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.UUID;
 
-/** Luu file tai lieu tren dia, tuong duong Storage::disk('local') cua Laravel. */
+/** Luu file tai lieu tren dia. */
 @Service
 public class StorageService {
 

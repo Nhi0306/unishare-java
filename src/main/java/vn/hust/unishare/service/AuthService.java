@@ -50,7 +50,7 @@ public class AuthService {
 
     /**
      * Moi tai khoan chi co mot token tai mot thoi diem: dang nhap lai se
-     * vo hieu hoa token cu (giong API Laravel ban dau).
+     * vo hieu hoa token cu.
      */
     @Transactional
     public String issueToken(User user) {

@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "UniShare Mobile",
+    "slug": "unishare-mobile",
+    "scheme": "unishare",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F5F7FB",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.unishare.mobile"
+    },
+    "android": {
+      "package": "com.unishare.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-font"
+    ]
+  }
+}

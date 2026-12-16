@@ -2,6 +2,16 @@ target/
 data/
 storage/
 *.log
+
+# Expo / React Native mobile app
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/.env
+mobile/.env*.local
+mobile/ios/
+mobile/android/
 *.tmp
 .idea/
 .vscode/

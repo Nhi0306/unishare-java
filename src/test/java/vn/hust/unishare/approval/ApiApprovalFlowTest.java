@@ -82,7 +82,7 @@ class ApiApprovalFlowTest {
     }
 
     @Test
-    void paginationKeepsLaravelShape() throws Exception {
+    void paginationUsesExpectedShape() throws Exception {
         String token = login("student@unishare.test");
 
         mockMvc.perform(get("/api/documents").header("Authorization", "Bearer " + token))

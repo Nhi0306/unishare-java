@@ -33,7 +33,7 @@ public class User {
     @Column(nullable = false, length = 20)
     private Role role = Role.STUDENT;
 
-    /** Token API cua app di dong (giu tuong thich voi API Laravel cu). */
+    /** Token API cua app di dong. */
     @JsonIgnore
     @Column(name = "api_token", unique = true, length = 64)
     private String apiToken;

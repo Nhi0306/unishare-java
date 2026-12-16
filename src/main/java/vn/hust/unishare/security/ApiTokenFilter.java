@@ -18,7 +18,6 @@ import java.util.Optional;
 /**
  * Xac thuc app di dong bang header:
  *   Authorization: Bearer <api_token>
- * Giu tuong thich voi API token guard cua ban Laravel cu.
  */
 @Component
 @RequiredArgsConstructor

@@ -16,7 +16,7 @@ import java.text.Normalizer;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/** Tao du lieu mau giong DatabaseSeeder + CategorySeeder + SampleContentSeeder cua Laravel. */
+/** Tao du lieu mau gom danh muc, tai khoan, tai lieu va yeu cau. */
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {

@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** Dinh dang phan trang giu tuong thich voi API Laravel cu. */
+/** Dinh dang phan trang data/links/meta cho app di dong. */
 @Getter
 public class PageResponse<T> {
 
