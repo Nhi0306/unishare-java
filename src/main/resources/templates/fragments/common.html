@@ -62,6 +62,15 @@
         </a>
     </div>
 
+    <div class="menu-group">
+        <div class="menu-label">Hỗ trợ</div>
+
+        <a class="nav-link" th:classappend="${active == 'messages'} ? ' active'"
+           th:href="@{/student/messages}">
+            <span class="nav-icon">✉</span><span>Tin nhắn</span>
+        </a>
+    </div>
+
     <div class="sidebar-bottom">
         <div class="sidebar-user">
             <div class="avatar" th:text="${currentUser != null ? currentUser.initial : 'U'}">U</div>
@@ -103,6 +112,11 @@
         <a class="nav-link" th:classappend="${active == 'requests'} ? ' active'"
            th:href="@{/admin/requests}">
             <span class="nav-icon">✎</span><span>Duyệt yêu cầu</span>
+        </a>
+
+        <a class="nav-link" th:classappend="${active == 'messages'} ? ' active'"
+           th:href="@{/admin/messages}">
+            <span class="nav-icon">✉</span><span>Tin nhắn hỗ trợ</span>
         </a>
     </div>
 

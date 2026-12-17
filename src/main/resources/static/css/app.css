@@ -1361,3 +1361,231 @@ textarea {
         flex-wrap: wrap;
     }
 }
+
+/* ============ QUEN MAT KHAU ============ */
+.forgot-link {
+    font-size: 13px;
+    font-weight: 700;
+    margin: -6px 0 16px;
+    text-align: right;
+}
+
+.field-error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* ============ CHAT HO TRO ============ */
+.chat-page-heading {
+    margin-bottom: 16px;
+}
+
+.chat-back {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.chat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-list-item {
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    color: inherit;
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.chat-list-item:hover {
+    border-color: var(--blue);
+    transform: translateY(-1px);
+}
+
+.chat-list-avatar,
+.chat-thread-avatar {
+    align-items: center;
+    background: var(--blue-light);
+    border-radius: 50%;
+    color: var(--blue-dark);
+    display: flex;
+    flex: 0 0 auto;
+    font-weight: 800;
+    height: 42px;
+    justify-content: center;
+    text-transform: uppercase;
+    width: 42px;
+}
+
+.chat-list-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-list-top {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.chat-list-top strong {
+    font-size: 14px;
+}
+
+.chat-list-time {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.chat-list-subject {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.chat-list-preview {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chat-unread {
+    background: var(--blue);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 22px;
+    padding: 3px 7px;
+    text-align: center;
+}
+
+.chat-thread {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-thread-header {
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+.chat-thread-status {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.chat-messages {
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: calc(100vh - 330px);
+    min-height: 320px;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.chat-message {
+    display: flex;
+}
+
+.chat-message.mine {
+    justify-content: flex-end;
+}
+
+.chat-bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 72%;
+    padding: 10px 13px;
+}
+
+.chat-message.mine .chat-bubble {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+
+.chat-sender {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.chat-message.mine .chat-sender {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.chat-body {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.chat-time {
+    font-size: 10px;
+    margin-top: 5px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.chat-compose {
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+}
+
+.chat-compose textarea {
+    flex: 1;
+    max-height: 120px;
+    min-height: 48px;
+    resize: none;
+}
+
+.chat-compose .btn {
+    align-self: flex-end;
+}
+
+.chat-empty {
+    color: var(--muted);
+    margin: auto;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .chat-messages {
+        height: calc(100vh - 300px);
+    }
+
+    .chat-bubble {
+        max-width: 88%;
+    }
+}

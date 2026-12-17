@@ -28,6 +28,18 @@ export function formatDateTime(value) {
   });
 }
 
+export function formatChatTime(value) {
+  if (!value) return '';
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return date.toLocaleTimeString('vi-VN', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
 export function formatFileSize(bytes) {
   const size = Number(bytes) || 0;
 

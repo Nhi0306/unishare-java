@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Tin nhắn hỗ trợ')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: studentSidebar('messages')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Student Workspace / Support Messages')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <div class="page-heading chat-page-heading">
+                <div>
+                    <a class="chat-back" th:href="@{/student/messages}">← Danh sách hội thoại</a>
+                    <h1 th:text="${conversation.subject}">Hỗ trợ từ UniShare</h1>
+                    <p>
+                        Đội ngũ quản trị UniShare sẽ phản hồi bạn trong thời gian sớm nhất.
+                    </p>
+                </div>
+            </div>
+
+            <section class="chat-thread">
+                <div class="chat-thread-header">
+                    <div class="chat-thread-avatar">U</div>
+                    <div>
+                        <strong>Đội ngũ UniShare</strong>
+                        <div class="chat-thread-status">Hỗ trợ sinh viên</div>
+                    </div>
+                </div>
+
+                <div id="chatMessages"
+                     class="chat-messages"
+                     th:attr="data-last-id=${lastMessageId},
+                              data-poll-url=@{/student/messages/{id}/poll(id=${conversation.id})}">
+                    <div class="chat-message"
+                         th:classappend="${msg.mine} ? ' mine' : ' theirs'"
+                         th:each="msg : ${messages}">
+                        <div class="chat-bubble">
+                            <div class="chat-sender" th:if="${!msg.mine}"
+                                 th:text="${msg.sender != null ? msg.sender.name : 'Admin'}">Admin</div>
+                            <div class="chat-body" th:text="${msg.body}">Nội dung tin nhắn</div>
+                            <div class="chat-time"
+                                 th:text="${#temporals.format(msg.createdAt, 'HH:mm dd/MM')}">10:30 16/12</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-empty" th:if="${messages.empty}">
+                        Hãy gửi tin nhắn đầu tiên để bắt đầu trao đổi với admin.
+                    </div>
+                </div>
+
+                <form class="chat-compose"
+                      th:action="@{/student/messages/{id}(id=${conversation.id})}"
+                      method="post">
+                    <textarea name="body" maxlength="2000" rows="2"
+                              placeholder="Nhập tin nhắn của bạn..." required></textarea>
+                    <button class="btn" type="submit">Gửi</button>
+                </form>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+    (function () {
+        const thread = document.getElementById('chatMessages');
+        if (!thread) return;
+
+        let lastId = Number(thread.dataset.lastId || 0);
+        const pollUrl = thread.dataset.pollUrl;
+
+        function formatTime(value) {
+            if (!value) return '';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return '';
+            return date.toLocaleString('vi-VN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                day: '2-digit',
+                month: '2-digit',
+            });
+        }
+
+        function appendMessage(message) {
+            const row = document.createElement('div');
+            row.className = 'chat-message ' + (message.is_mine ? 'mine' : 'theirs');
+
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble';
+
+            if (!message.is_mine) {
+                const sender = document.createElement('div');
+                sender.className = 'chat-sender';
+                sender.textContent = message.sender ? message.sender.name : 'Admin';
+                bubble.appendChild(sender);
+            }
+
+            const body = document.createElement('div');
+            body.className = 'chat-body';
+            body.textContent = message.body;
+            bubble.appendChild(body);
+
+            const time = document.createElement('div');
+            time.className = 'chat-time';
+            time.textContent = formatTime(message.created_at);
+            bubble.appendChild(time);
+
+            row.appendChild(bubble);
+            thread.appendChild(row);
+        }
+
+        function scrollToBottom() {
+            thread.scrollTop = thread.scrollHeight;
+        }
+
+        async function poll() {
+            try {
+                const response = await fetch(pollUrl + '?after_id=' + encodeURIComponent(lastId), {
+                    headers: { Accept: 'application/json' },
+                });
+
+                if (!response.ok) return;
+
+                const messages = await response.json();
+                if (!Array.isArray(messages) || messages.length === 0) return;
+
+                const empty = thread.querySelector('.chat-empty');
+                if (empty) empty.remove();
+
+                messages.forEach(function (message) {
+                    if (Number(message.id) <= lastId) return;
+                    appendMessage(message);
+                    lastId = Number(message.id);
+                });
+
+                scrollToBottom();
+            } catch (error) {
+                // Bo qua loi mang tam thoi; lan poll sau se thu lai.
+            }
+        }
+
+        scrollToBottom();
+        setInterval(poll, 3000);
+    })();
+</script>
+</body>
+</html>

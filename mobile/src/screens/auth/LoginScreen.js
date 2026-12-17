@@ -121,6 +121,14 @@ export default function LoginScreen({ navigation }) {
               title="Đăng nhập"
             />
 
+            <Pressable
+              hitSlop={8}
+              onPress={() => navigation.navigate('ForgotPassword')}
+              style={styles.forgotRow}
+            >
+              <Text style={styles.link}>Quên mật khẩu?</Text>
+            </Pressable>
+
             <View style={styles.switchRow}>
               <Text style={styles.switchText}>Chưa có tài khoản?</Text>
               <Pressable hitSlop={8} onPress={() => navigation.navigate('Register')}>
@@ -230,6 +238,10 @@ const styles = StyleSheet.create({
   },
   submit: {
     marginTop: 4,
+  },
+  forgotRow: {
+    alignItems: 'center',
+    marginTop: 14,
   },
   switchRow: {
     alignItems: 'center',

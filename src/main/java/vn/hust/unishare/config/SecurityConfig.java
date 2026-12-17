@@ -52,7 +52,8 @@ public class SecurityConfig {
                     .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
                 .authorizeRequests()
-                    .antMatchers("/api/register", "/api/login").permitAll()
+                    .antMatchers("/api/register", "/api/login",
+                            "/api/forgot-password", "/api/reset-password").permitAll()
                     .antMatchers("/api/admin/**").hasRole("ADMIN")
                     .anyRequest().authenticated()
                 .and()
@@ -74,8 +75,10 @@ public class SecurityConfig {
     public SecurityFilterChain webSecurity(HttpSecurity http) throws Exception {
         http
                 .authorizeRequests()
-                    .antMatchers("/", "/login", "/register", "/css/**", "/js/**",
-                            "/images/**", "/favicon.ico", "/error", "/error/**").permitAll()
+                    .antMatchers("/", "/login", "/register",
+                            "/forgot-password", "/reset-password",
+                            "/css/**", "/js/**", "/images/**", "/favicon.ico",
+                            "/error", "/error/**").permitAll()
                     .antMatchers("/h2-console/**").permitAll()
                     .antMatchers("/admin/**").hasRole("ADMIN")
                     .antMatchers("/student/**").hasRole("STUDENT")

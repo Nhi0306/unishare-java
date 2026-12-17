@@ -5,12 +5,15 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import vn.hust.unishare.api.dto.ForgotPasswordPayload;
 import vn.hust.unishare.api.dto.LoginPayload;
 import vn.hust.unishare.api.dto.RegisterPayload;
+import vn.hust.unishare.api.dto.ResetPasswordPayload;
 import vn.hust.unishare.api.dto.UserResource;
 import vn.hust.unishare.domain.User;
 import vn.hust.unishare.security.AppUserPrincipal;
 import vn.hust.unishare.service.AuthService;
+import vn.hust.unishare.service.PasswordResetService;
 import vn.hust.unishare.service.ValidationException;
 
 import javax.validation.Valid;
@@ -23,6 +26,7 @@ import java.util.Map;
 public class ApiAuthController {
 
     private final AuthService authService;
+    private final PasswordResetService passwordResetService;
 
     @PostMapping("/register")
     public ResponseEntity<Map<String, Object>> register(@Valid @RequestBody RegisterPayload payload) {
@@ -64,5 +68,26 @@ public class ApiAuthController {
     public Map<String, Object> logout(@AuthenticationPrincipal AppUserPrincipal principal) {
         authService.revokeToken(principal.getUser());
         return Map.of("message", "Đã đăng xuất khỏi thiết bị.");
+    }
+
+    @PostMapping("/forgot-password")
+    public Map<String, Object> forgotPassword(
+            @Valid @RequestBody ForgotPasswordPayload payload) {
+        passwordResetService.requestCode(payload.getEmail());
+        return Map.of("message",
+                "Nếu email tồn tại, mã đặt lại mật khẩu đã được gửi. Vui lòng kiểm tra email.");
+    }
+
+    @PostMapping("/reset-password")
+    public Map<String, Object> resetPassword(
+            @Valid @RequestBody ResetPasswordPayload payload) {
+        passwordResetService.reset(
+                payload.getEmail(),
+                payload.getCode(),
+                payload.getPassword(),
+                payload.getPasswordConfirmation());
+
+        return Map.of("message",
+                "Đặt lại mật khẩu thành công. Vui lòng đăng nhập lại bằng mật khẩu mới.");
     }
 }

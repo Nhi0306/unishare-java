@@ -11,6 +11,7 @@ import ProfileScreen from '../screens/ProfileScreen';
 import RequestsScreen from '../screens/RequestsScreen';
 import UploadScreen from '../screens/UploadScreen';
 import { colors } from '../theme';
+import MessagesStack from './MessagesStack';
 
 const Tab = createBottomTabNavigator();
 
@@ -18,7 +19,8 @@ const tabIcons = {
   Home: ['home', 'home-outline'],
   Library: ['library', 'library-outline'],
   Upload: ['cloud-upload', 'cloud-upload-outline'],
-  Requests: ['chatbubbles', 'chatbubbles-outline'],
+  Requests: ['list', 'list-outline'],
+  Messages: ['chatbubbles', 'chatbubbles-outline'],
   Profile: ['person', 'person-outline'],
   AdminHome: ['grid', 'grid-outline'],
   AdminDocuments: ['checkmark-done', 'checkmark-done-outline'],
@@ -28,8 +30,9 @@ const tabIcons = {
 const tabLabels = {
   Home: 'Trang chủ',
   Library: 'Thư viện',
-  Upload: 'Đăng tài liệu',
+  Upload: 'Đăng',
   Requests: 'Yêu cầu',
+  Messages: 'Tin nhắn',
   Profile: 'Cá nhân',
   AdminHome: 'Tổng quan',
   AdminDocuments: 'Tài liệu',
@@ -57,7 +60,7 @@ export default function MainTabs() {
         tabBarInactiveTintColor: colors.muted,
         tabBarLabel: tabLabels[route.name],
         tabBarLabelStyle: {
-          fontSize: 10,
+          fontSize: 9,
           fontWeight: '700',
         },
         tabBarStyle: {
@@ -72,6 +75,7 @@ export default function MainTabs() {
           <Tab.Screen component={AdminDashboardScreen} name="AdminHome" />
           <Tab.Screen component={AdminDocumentsScreen} name="AdminDocuments" />
           <Tab.Screen component={AdminRequestsScreen} name="AdminRequests" />
+          <Tab.Screen component={MessagesStack} name="Messages" />
           <Tab.Screen component={ProfileScreen} name="Profile" />
         </>
       ) : (
@@ -80,6 +84,7 @@ export default function MainTabs() {
           <Tab.Screen component={LibraryScreen} name="Library" />
           <Tab.Screen component={UploadScreen} name="Upload" />
           <Tab.Screen component={RequestsScreen} name="Requests" />
+          <Tab.Screen component={MessagesStack} name="Messages" />
           <Tab.Screen component={ProfileScreen} name="Profile" />
         </>
       )}

@@ -5,9 +5,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
+import vn.hust.unishare.api.dto.ConversationResource;
 import vn.hust.unishare.domain.User;
 import vn.hust.unishare.repo.UserRepository;
 import vn.hust.unishare.security.AppUserPrincipal;
+import vn.hust.unishare.service.ChatService;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -36,6 +38,9 @@ class WebPagesSmokeTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private ChatService chatService;
+
     private AppUserPrincipal student() {
         User user = userRepository.findByEmail("student@unishare.test").orElseThrow();
         return new AppUserPrincipal(user);
@@ -57,6 +62,14 @@ class WebPagesSmokeTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("auth/register"))
                 .andExpect(content().string(containsString("Create account")));
+
+        mockMvc.perform(get("/forgot-password"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("auth/forgot-password"));
+
+        mockMvc.perform(get("/reset-password"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("auth/reset-password"));
     }
 
     @Test
@@ -69,6 +82,7 @@ class WebPagesSmokeTest {
                 {"/student/requests", "student/requests/index"},
                 {"/student/requests/create", "student/requests/create"},
                 {"/student/my-requests", "student/requests/mine"},
+                {"/student/messages", "student/messages/index"},
         };
 
         for (String[] page : pages) {
@@ -88,6 +102,7 @@ class WebPagesSmokeTest {
                 {"/admin/requests", "admin/requests/index"},
                 {"/admin/requests?status=pending", "admin/requests/index"},
                 {"/admin/requests?status=rejected", "admin/requests/index"},
+                {"/admin/messages", "admin/messages/index"},
         };
 
         for (String[] page : pages) {
@@ -95,6 +110,26 @@ class WebPagesSmokeTest {
                     .andExpect(status().isOk())
                     .andExpect(view().name(page[1]));
         }
+    }
+
+    @Test
+    void chatPagesRenderForBothSides() throws Exception {
+        User studentUser = userRepository.findByEmail("student@unishare.test").orElseThrow();
+        ConversationResource conversation = chatService.openForStudent(
+                studentUser, null, null);
+        chatService.send(studentUser, conversation.getId(), "Xin chào admin.");
+
+        mockMvc.perform(get("/student/messages/{id}", conversation.getId())
+                        .with(user(student())))
+                .andExpect(status().isOk())
+                .andExpect(view().name("student/messages/show"))
+                .andExpect(content().string(containsString("Xin chào admin.")));
+
+        mockMvc.perform(get("/admin/messages/{id}", conversation.getId())
+                        .with(user(admin())))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin/messages/show"))
+                .andExpect(content().string(containsString("Xin chào admin.")));
     }
 
     @Test

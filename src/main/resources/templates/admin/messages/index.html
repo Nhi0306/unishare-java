@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Hộp thư hỗ trợ')}"></head>
+<body>
+<div class="layout">
+
+    <div th:replace="~{fragments/common :: adminSidebar('messages')}"></div>
+
+    <main class="main">
+        <div th:replace="~{fragments/common :: topbar('Administration / Support Messages')}"></div>
+
+        <div class="content">
+            <div th:replace="~{fragments/common :: flash}"></div>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Hộp thư hỗ trợ</h1>
+                    <p>
+                        Trả lời câu hỏi của sinh viên về tài liệu, yêu cầu tìm tài liệu
+                        và các vấn đề tài khoản.
+                    </p>
+                </div>
+            </div>
+
+            <div class="chat-list" th:if="${!conversations.empty}">
+                <a class="chat-list-item"
+                   th:each="item : ${conversations}"
+                   th:href="@{/admin/messages/{id}(id=${item.id})}">
+                    <div class="chat-list-avatar"
+                         th:text="${#strings.substring(item.student.name, 0, 1)}">S</div>
+
+                    <div class="chat-list-main">
+                        <div class="chat-list-top">
+                            <strong th:text="${item.student.name}">Sinh viên</strong>
+                            <span class="chat-list-time"
+                                  th:text="${#temporals.format(item.lastMessageAt, 'HH:mm dd/MM')}">
+                                10:30 16/12
+                            </span>
+                        </div>
+
+                        <div class="chat-list-subject" th:text="${item.subject}">Hỗ trợ từ UniShare</div>
+                        <div class="chat-list-preview"
+                             th:text="${item.lastMessage != null && !item.lastMessage.isEmpty() ? item.lastMessage : 'Chưa có tin nhắn'}">
+                            Chưa có tin nhắn
+                        </div>
+                    </div>
+
+                    <span class="chat-unread" th:if="${item.unreadCount > 0}"
+                          th:text="${item.unreadCount}">1</span>
+                </a>
+            </div>
+
+            <div class="empty" th:if="${conversations.empty}">
+                <h3>Chưa có hội thoại nào</h3>
+                <p>Khi sinh viên bắt đầu trò chuyện, hội thoại sẽ xuất hiện tại đây.</p>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

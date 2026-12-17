@@ -57,6 +57,27 @@ export function register(payload) {
   });
 }
 
+export function forgotPassword(email) {
+  return apiRequest('/forgot-password', {
+    method: 'POST',
+    auth: false,
+    body: { email },
+  });
+}
+
+export function resetPassword({ email, code, password, passwordConfirmation }) {
+  return apiRequest('/reset-password', {
+    method: 'POST',
+    auth: false,
+    body: {
+      email,
+      code,
+      password,
+      password_confirmation: passwordConfirmation,
+    },
+  });
+}
+
 export function me() {
   return apiRequest('/me');
 }
@@ -166,6 +187,45 @@ export function rejectAdminRequest(id, adminNote) {
     method: 'POST',
     body: { admin_note: adminNote },
   });
+}
+
+// ===== Chat ho tro sinh vien <-> admin =====
+
+export function getConversations() {
+  return apiRequest('/conversations');
+}
+
+export function openConversation({ requestId = null, subject = null } = {}) {
+  return apiRequest('/conversations', {
+    method: 'POST',
+    body: {
+      request_id: requestId,
+      subject,
+    },
+  });
+}
+
+export function getConversationMessages(conversationId, afterId = null) {
+  const query = afterId ? `?after_id=${encodeURIComponent(afterId)}` : '';
+
+  return apiRequest(`/conversations/${conversationId}/messages${query}`);
+}
+
+export function sendConversationMessage(conversationId, body) {
+  return apiRequest(`/conversations/${conversationId}/messages`, {
+    method: 'POST',
+    body: { body },
+  });
+}
+
+export function markConversationRead(conversationId) {
+  return apiRequest(`/conversations/${conversationId}/read`, {
+    method: 'POST',
+  });
+}
+
+export function getChatUnreadCount() {
+  return apiRequest('/conversations/unread-count');
 }
 
 export async function downloadDocument(document) {
