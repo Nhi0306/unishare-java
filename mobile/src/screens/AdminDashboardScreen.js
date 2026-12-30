@@ -266,31 +266,31 @@ const styles = StyleSheet.create({
   },
   heroBadgeText: {
     color: '#FFFFFF',
-    fontSize: 9,
-    fontWeight: '900',
+    fontSize: 11,
+    fontWeight: '700',
     letterSpacing: 1.1,
   },
   heroDate: {
     color: '#CBD5E1',
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '600',
   },
   heroGreeting: {
     color: '#93C5FD',
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
     marginTop: 16,
   },
   heroTitle: {
     color: '#FFFFFF',
     fontSize: 24,
-    fontWeight: '900',
-    letterSpacing: -0.6,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 3,
   },
   heroSubtitle: {
     color: '#CBD5E1',
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
     marginTop: 8,
   },
@@ -313,12 +313,12 @@ const styles = StyleSheet.create({
   sectionTitle: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   sectionAction: {
     color: colors.primary,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 13,
+    fontWeight: '700',
   },
   pendingCard: {
     backgroundColor: colors.surface,
@@ -350,12 +350,12 @@ const styles = StyleSheet.create({
   },
   pendingTitle: {
     color: colors.text,
-    fontSize: 13,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '700',
   },
   pendingSubtitle: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 2,
   },
   emptyRow: {
@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
   },
   divider: {
@@ -395,12 +395,12 @@ const styles = StyleSheet.create({
   },
   lockTitle: {
     color: colors.primaryDark,
-    fontSize: 12,
-    fontWeight: '900',
+    fontSize: 13,
+    fontWeight: '700',
   },
   lockDescription: {
     color: colors.primaryDark,
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 16,
     marginTop: 3,
   },

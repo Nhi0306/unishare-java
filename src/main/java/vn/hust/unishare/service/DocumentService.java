@@ -3,6 +3,7 @@ package vn.hust.unishare.service;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -11,6 +12,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 import vn.hust.unishare.domain.*;
 import vn.hust.unishare.repo.CategoryRepository;
@@ -25,6 +28,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class DocumentService {
 
     public static final long MAX_FILE_SIZE = 20L * 1024 * 1024;
@@ -35,6 +39,7 @@ public class DocumentService {
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
     private final StorageService storageService;
+    private final DocumentSummaryService documentSummaryService;
 
     @Transactional(readOnly = true)
     public Page<Document> library(String search, Long categoryId, int page) {
@@ -149,7 +154,31 @@ public class DocumentService {
         document.setDownloadCount(0L);
         document.setStatus(ReviewStatus.PENDING);
 
-        return documentRepository.save(document);
+        Document saved = documentRepository.save(document);
+
+        // Chi xep hang tom tat AI sau khi transaction upload commit xong;
+        // upload khong bao gio bi chan boi viec goi AI.
+        Long savedId = saved.getId();
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    try {
+                        documentSummaryService.requestSummary(savedId, false);
+                    } catch (Exception ex) {
+                        log.warn("Không thể xếp hàng tóm tắt cho tài liệu {}: {}", savedId, ex.getMessage());
+                    }
+                }
+            });
+        } else {
+            try {
+                documentSummaryService.requestSummary(savedId, false);
+            } catch (Exception ex) {
+                log.warn("Không thể xếp hàng tóm tắt cho tài liệu {}: {}", savedId, ex.getMessage());
+            }
+        }
+
+        return saved;
     }
 
     @Transactional

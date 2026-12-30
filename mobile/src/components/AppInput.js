@@ -57,13 +57,13 @@ export default function AppInput({
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginBottom: 14,
+    marginBottom: 16,
   },
   label: {
     color: colors.text,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '700',
-    marginBottom: 7,
+    marginBottom: 8,
   },
   inputWrapper: {
     alignItems: 'center',
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     flexDirection: 'row',
-    minHeight: 50,
+    minHeight: 52,
     paddingHorizontal: 14,
   },
   multilineWrapper: {
@@ -83,8 +83,9 @@ const styles = StyleSheet.create({
   input: {
     color: colors.text,
     flex: 1,
-    fontSize: 15,
-    paddingVertical: 12,
+    fontSize: 16,
+    includeFontPadding: false,
+    paddingVertical: 0,
   },
   multilineInput: {
     minHeight: 96,
@@ -95,7 +96,8 @@ const styles = StyleSheet.create({
   },
   error: {
     color: colors.danger,
-    fontSize: 12,
+    fontSize: 14,
+    lineHeight: 19,
     marginTop: 6,
   },
 });

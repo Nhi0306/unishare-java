@@ -6,6 +6,10 @@ import lombok.Setter;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Entity
 @Table(name = "documents", indexes = {
@@ -74,11 +78,42 @@ public class Document {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    /** ===== Tom tat AI ===== */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "summary_status", length = 20)
+    private SummaryStatus summaryStatus = SummaryStatus.NONE;
+
+    @Lob
+    @Column(name = "summary")
+    private String summary;
+
+    @Lob
+    @Column(name = "summary_points")
+    private String summaryPoints;
+
+    @Column(name = "summary_error", length = 500)
+    private String summaryError;
+
+    @Column(name = "source_language", length = 16)
+    private String sourceLanguage;
+
+    @Column(name = "source_language_name", length = 64)
+    private String sourceLanguageName;
+
+    @Column(name = "summary_generated_at")
+    private Instant summaryGeneratedAt;
+
+    @Column(name = "summary_model", length = 100)
+    private String summaryModel;
+
     @PrePersist
     void onCreate() {
         Instant now = Instant.now();
         if (createdAt == null) {
             createdAt = now;
+        }
+        if (summaryStatus == null) {
+            summaryStatus = SummaryStatus.NONE;
         }
         updatedAt = now;
     }
@@ -86,5 +121,29 @@ public class Document {
     @PreUpdate
     void onUpdate() {
         updatedAt = Instant.now();
+    }
+
+    @PostLoad
+    void ensureSummaryDefaults() {
+        if (summaryStatus == null) {
+            summaryStatus = SummaryStatus.NONE;
+        }
+    }
+
+    @Transient
+    public SummaryStatus getEffectiveSummaryStatus() {
+        return summaryStatus == null ? SummaryStatus.NONE : summaryStatus;
+    }
+
+    @Transient
+    public List<String> getSummaryPointList() {
+        if (summaryPoints == null || summaryPoints.isBlank()) {
+            return Collections.emptyList();
+        }
+
+        return Arrays.stream(summaryPoints.split("\\r?\\n"))
+                .map(String::trim)
+                .filter(line -> !line.isEmpty())
+                .collect(Collectors.toList());
     }
 }

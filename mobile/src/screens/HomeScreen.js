@@ -25,37 +25,6 @@ import StatCard from '../components/StatCard';
 import { cardShadow, colors, radius } from '../theme';
 import { getFirstName, getInitials } from '../utils/format';
 
-const quickActions = [
-  {
-    label: 'Thư viện',
-    icon: 'library-outline',
-    color: colors.primary,
-    background: colors.primaryLight,
-    target: 'Library',
-  },
-  {
-    label: 'Đăng tài liệu',
-    icon: 'cloud-upload-outline',
-    color: colors.success,
-    background: colors.successLight,
-    target: 'Upload',
-  },
-  {
-    label: 'Tài liệu của tôi',
-    icon: 'folder-open-outline',
-    color: colors.purple,
-    background: colors.purpleLight,
-    target: 'MyDocuments',
-  },
-  {
-    label: 'Yêu cầu',
-    icon: 'chatbubbles-outline',
-    color: colors.warning,
-    background: colors.warningLight,
-    target: 'Requests',
-  },
-];
-
 export default function HomeScreen({ navigation }) {
   const { user } = useAuth();
 
@@ -168,6 +137,7 @@ export default function HomeScreen({ navigation }) {
           <StatCard
             icon="folder-open-outline"
             label="Tài liệu của tôi"
+            onPress={() => navigation.navigate('MyDocuments')}
             value={stats.my_documents ?? 0}
           />
           <StatCard
@@ -175,6 +145,7 @@ export default function HomeScreen({ navigation }) {
             color={colors.warning}
             icon="time-outline"
             label="Đang chờ duyệt"
+            onPress={() => navigation.navigate('MyDocuments')}
             value={stats.pending_documents ?? 0}
           />
           <StatCard
@@ -182,6 +153,7 @@ export default function HomeScreen({ navigation }) {
             color={colors.purple}
             icon="library-outline"
             label="Tài liệu thư viện"
+            onPress={() => navigation.navigate('Library')}
             value={stats.library_documents ?? 0}
           />
           <StatCard
@@ -189,29 +161,29 @@ export default function HomeScreen({ navigation }) {
             color={colors.success}
             icon="chatbubbles-outline"
             label="Yêu cầu của tôi"
+            onPress={() =>
+              navigation.navigate('Requests', { initialTab: 'mine' })
+            }
             value={stats.my_requests ?? 0}
           />
         </View>
 
-        <SectionHeader style={styles.section} title="Truy cập nhanh" />
-
-        <View style={styles.quickGrid}>
-          {quickActions.map((action) => (
-            <Pressable
-              key={action.target}
-              accessibilityRole="button"
-              onPress={() => navigation.navigate(action.target)}
-              style={({ pressed }) => [styles.quickCard, pressed && styles.pressed]}
-            >
-              <View style={[styles.quickIcon, { backgroundColor: action.background }]}>
-                <Ionicons color={action.color} name={action.icon} size={19} />
-              </View>
-
-              <Text style={styles.quickLabel}>{action.label}</Text>
-              <Ionicons color={colors.muted} name="chevron-forward" size={15} />
-            </Pressable>
-          ))}
-        </View>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => navigation.navigate('Upload')}
+          style={({ pressed }) => [styles.uploadCta, pressed && styles.pressed]}
+        >
+          <View style={styles.uploadIcon}>
+            <Ionicons color="#FFFFFF" name="cloud-upload-outline" size={20} />
+          </View>
+          <View style={styles.uploadCopy}>
+            <Text style={styles.uploadTitle}>Đăng tài liệu mới</Text>
+            <Text style={styles.uploadSubtitle}>
+              Chia sẻ tài liệu đến thư viện
+            </Text>
+          </View>
+          <Ionicons color="#FFFFFF" name="arrow-forward" size={18} />
+        </Pressable>
 
         <SectionHeader
           actionLabel="Xem tất cả"
@@ -286,24 +258,24 @@ const styles = StyleSheet.create({
   avatarText: {
     color: colors.primaryDark,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   eyebrow: {
     color: colors.primary,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 1.4,
   },
   greeting: {
     color: colors.text,
     fontSize: 27,
-    fontWeight: '900',
-    letterSpacing: -0.7,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 3,
   },
   greetingSub: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     marginTop: 4,
   },
   hero: {
@@ -323,20 +295,20 @@ const styles = StyleSheet.create({
   },
   heroEyebrow: {
     color: 'rgba(255,255,255,0.65)',
-    fontSize: 9,
-    fontWeight: '900',
+    fontSize: 11,
+    fontWeight: '700',
     letterSpacing: 1.5,
   },
   heroTitle: {
     color: '#FFFFFF',
     fontSize: 22,
-    fontWeight: '900',
-    letterSpacing: -0.5,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 8,
   },
   heroSubtitle: {
     color: 'rgba(255,255,255,0.75)',
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
     marginTop: 6,
   },
@@ -353,8 +325,8 @@ const styles = StyleSheet.create({
   },
   heroButtonText: {
     color: colors.primary,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 13,
+    fontWeight: '700',
   },
   statsGrid: {
     flexDirection: 'row',
@@ -366,35 +338,37 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     marginTop: 26,
   },
-  quickGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  quickCard: {
+  uploadCta: {
     alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
+    backgroundColor: colors.primary,
     borderRadius: radius.lg,
-    borderWidth: 1,
     flexDirection: 'row',
-    gap: 9,
-    padding: 12,
-    width: '48%',
+    gap: 12,
+    marginTop: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
     ...cardShadow,
   },
-  quickIcon: {
+  uploadIcon: {
     alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.18)',
     borderRadius: radius.md,
     height: 38,
     justifyContent: 'center',
     width: 38,
   },
-  quickLabel: {
-    color: colors.text,
+  uploadCopy: {
     flex: 1,
+  },
+  uploadTitle: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  uploadSubtitle: {
+    color: 'rgba(255,255,255,0.8)',
     fontSize: 12,
-    fontWeight: '800',
+    marginTop: 2,
   },
   pressed: {
     opacity: 0.75,

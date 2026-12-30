@@ -11,8 +11,8 @@
         </div>
 
         <div class="brand-content">
-            <div class="eyebrow">Join the community</div>
-            <h1>Start sharing.<br>Keep learning.</h1>
+            <div class="eyebrow">Tham gia cộng đồng</div>
+            <h1>Bắt đầu chia sẻ.<br>Tiếp tục học hỏi.</h1>
             <p>
                 Tạo tài khoản miễn phí để chia sẻ tài liệu,
                 tìm kiếm học liệu và kết nối với cộng đồng sinh viên UniShare.
@@ -24,7 +24,7 @@
         </div>
 
         <div class="brand-footer">
-            © <span th:text="${currentYear}">2026</span> UniShare. All rights reserved.
+            © <span th:text="${currentYear}">2026</span> UniShare. Bảo lưu mọi quyền.
         </div>
     </section>
 
@@ -32,7 +32,7 @@
         <div class="form-box">
             <div class="mobile-brand">UniShare.</div>
 
-            <h2>Create account</h2>
+            <h2>Tạo tài khoản</h2>
             <p class="subtitle">Chỉ mất một phút để bắt đầu chia sẻ tri thức.</p>
 
             <form th:action="@{/register}" th:object="${form}" method="post">
@@ -65,12 +65,12 @@
                          th:errors="*{passwordConfirmation}"></div>
                 </div>
 
-                <button class="submit-btn" type="submit">Create my account →</button>
+                <button class="submit-btn" type="submit">Tạo tài khoản của tôi →</button>
             </form>
 
             <div class="auth-footer">
                 Đã có tài khoản?
-                <a th:href="@{/login}">Sign in</a>
+                <a th:href="@{/login}">Đăng nhập</a>
             </div>
         </div>
     </main>

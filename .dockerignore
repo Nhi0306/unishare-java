@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+target
+data
+storage
+logs
+mobile
+scripts
+*.log
+*.md

@@ -78,8 +78,8 @@ export function resetPassword({ email, code, password, passwordConfirmation }) {
   });
 }
 
-export function me() {
-  return apiRequest('/me');
+export function me(options = {}) {
+  return apiRequest('/me', { timeoutMs: 6000, ...options });
 }
 
 export function logout() {
@@ -176,6 +176,14 @@ export function approveAdminDocument(id) {
 
 export function rejectAdminDocument(id) {
   return apiRequest(`/admin/documents/${id}/reject`, { method: 'POST' });
+}
+
+export function regenerateAdminDocumentSummary(id) {
+  return apiRequest(`/admin/documents/${id}/summarize`, { method: 'POST' });
+}
+
+export function summarizeMissingAdminDocuments() {
+  return apiRequest('/admin/documents/summarize-missing', { method: 'POST' });
 }
 
 export function approveAdminRequest(id) {

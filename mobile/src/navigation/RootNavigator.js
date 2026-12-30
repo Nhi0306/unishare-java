@@ -41,7 +41,7 @@ export default function RootNavigator() {
         headerShadowVisible: false,
         headerStyle: { backgroundColor: colors.surface },
         headerTintColor: colors.text,
-        headerTitleStyle: { fontSize: 16, fontWeight: '800' },
+        headerTitleStyle: { fontSize: 16, fontWeight: '700' },
       }}
     >
       <Stack.Screen
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   },
   splashText: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     marginTop: 12,
   },
 });

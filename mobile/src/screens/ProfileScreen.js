@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
   },
   topbarLabel: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
   },
   profileCard: {
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   avatarText: {
     color: colors.primaryDark,
     fontSize: 21,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   profileInfo: {
     flex: 1,
@@ -255,12 +255,12 @@ const styles = StyleSheet.create({
   name: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '900',
-    letterSpacing: -0.3,
+    fontWeight: '700',
+    letterSpacing: 0,
   },
   email: {
     color: colors.muted,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 3,
   },
   rolePill: {
@@ -276,13 +276,13 @@ const styles = StyleSheet.create({
   },
   roleText: {
     color: colors.primaryDark,
-    fontSize: 10,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   sectionLabel: {
     color: colors.muted,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 1.2,
     marginBottom: 9,
     marginTop: 24,
@@ -316,12 +316,12 @@ const styles = StyleSheet.create({
   },
   menuLabel: {
     color: colors.text,
-    fontSize: 13,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '700',
   },
   menuDescription: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 15,
     marginTop: 2,
   },
@@ -353,18 +353,18 @@ const styles = StyleSheet.create({
   },
   serverTitle: {
     color: colors.text,
-    fontSize: 13,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '700',
   },
   serverUrl: {
     color: colors.primaryDark,
     fontFamily: 'monospace',
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 10,
   },
   serverHint: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 16,
     marginTop: 7,
   },
@@ -385,13 +385,13 @@ const styles = StyleSheet.create({
   },
   aboutLabel: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
   },
   aboutValue: {
     color: colors.text,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 13,
+    fontWeight: '700',
   },
   aboutDivider: {
     backgroundColor: '#F1F5F9',
@@ -402,7 +402,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 18,
     textAlign: 'center',
   },

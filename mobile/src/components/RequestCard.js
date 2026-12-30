@@ -85,19 +85,19 @@ const styles = StyleSheet.create({
   },
   categoryText: {
     color: colors.purple,
-    fontSize: 11,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   title: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '800',
-    letterSpacing: -0.2,
+    fontWeight: '700',
+    letterSpacing: 0,
     lineHeight: 22,
   },
   description: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 19,
     marginTop: 6,
   },
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   adminNoteText: {
     color: colors.danger,
     flex: 1,
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: 17,
   },
   footer: {
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   authorName: {
     color: colors.muted,
     flex: 1,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
   },
   date: {
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   },
   dateText: {
     color: colors.muted,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
 });

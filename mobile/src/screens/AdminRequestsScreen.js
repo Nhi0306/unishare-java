@@ -453,20 +453,20 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.primary,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 1.4,
   },
   title: {
     color: colors.text,
     fontSize: 27,
-    fontWeight: '900',
-    letterSpacing: -0.7,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 3,
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 19,
     marginTop: 5,
   },
@@ -488,20 +488,20 @@ const styles = StyleSheet.create({
   },
   filterText: {
     color: colors.muted,
-    fontSize: 11,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   filterTextActive: {
     color: '#FFFFFF',
   },
   resultText: {
     color: colors.muted,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   inlineError: {
     color: colors.danger,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 8,
   },
   footerLoader: {
@@ -532,19 +532,19 @@ const styles = StyleSheet.create({
   },
   categoryText: {
     color: colors.purple,
-    fontSize: 11,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   cardTitle: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '800',
-    letterSpacing: -0.2,
+    fontWeight: '700',
+    letterSpacing: 0,
     lineHeight: 22,
   },
   cardDescription: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 19,
     marginTop: 6,
   },
@@ -560,7 +560,7 @@ const styles = StyleSheet.create({
   metaText: {
     color: colors.muted,
     flexShrink: 1,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   reviewerNote: {
@@ -575,11 +575,11 @@ const styles = StyleSheet.create({
   reviewerText: {
     color: colors.primaryDark,
     flex: 1,
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 16,
   },
   reviewerName: {
-    fontWeight: '900',
+    fontWeight: '700',
   },
   adminNote: {
     alignItems: 'flex-start',
@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
   adminNoteText: {
     color: colors.danger,
     flex: 1,
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: 17,
   },
   cardActions: {
@@ -621,17 +621,17 @@ const styles = StyleSheet.create({
   modalTitle: {
     color: colors.text,
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   modalSubtitle: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     marginTop: 4,
   },
   modalLabel: {
     color: colors.text,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 13,
+    fontWeight: '700',
     marginTop: 16,
   },
   modalInput: {
@@ -640,7 +640,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     color: colors.text,
-    fontSize: 13,
+    fontSize: 14,
     marginTop: 7,
     minHeight: 100,
     padding: 12,
@@ -648,7 +648,7 @@ const styles = StyleSheet.create({
   },
   modalHint: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 5,
     textAlign: 'right',
   },

@@ -116,6 +116,7 @@ export default function LoginScreen({ navigation }) {
 
             <AppButton
               loading={loading}
+              loadingTitle="Đang đăng nhập..."
               onPress={handleSubmit}
               style={styles.submit}
               title="Đăng nhập"
@@ -152,12 +153,12 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flexGrow: 1,
-    paddingBottom: 28,
+    paddingBottom: 32,
   },
   hero: {
-    minHeight: 340,
+    minHeight: 320,
     overflow: 'hidden',
-    paddingBottom: 62,
+    paddingBottom: 58,
   },
   heroSafe: {
     flex: 1,
@@ -189,17 +190,17 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     color: '#FFFFFF',
-    fontSize: 29,
-    fontWeight: '900',
-    letterSpacing: -0.8,
-    lineHeight: 36,
+    fontSize: 28,
+    fontWeight: '700',
+    letterSpacing: 0,
+    lineHeight: 37,
   },
   heroSubtitle: {
-    color: 'rgba(255,255,255,0.78)',
-    fontSize: 13,
-    lineHeight: 20,
+    color: 'rgba(255,255,255,0.9)',
+    fontSize: 14,
+    lineHeight: 21,
     marginTop: 12,
-    maxWidth: 310,
+    maxWidth: 320,
   },
   card: {
     backgroundColor: colors.surface,
@@ -211,15 +212,17 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.text,
-    fontSize: 24,
-    fontWeight: '900',
-    letterSpacing: -0.5,
+    fontSize: 22,
+    fontWeight: '700',
+    letterSpacing: 0,
+    lineHeight: 28,
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
+    lineHeight: 20,
     marginBottom: 20,
-    marginTop: 5,
+    marginTop: 6,
   },
   errorBox: {
     alignItems: 'flex-start',
@@ -233,30 +236,34 @@ const styles = StyleSheet.create({
   errorText: {
     color: colors.danger,
     flex: 1,
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
   },
   submit: {
     marginTop: 4,
   },
   forgotRow: {
     alignItems: 'center',
-    marginTop: 14,
+    marginTop: 16,
   },
   switchRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 5,
+    flexWrap: 'wrap',
+    gap: 6,
     justifyContent: 'center',
     marginTop: 18,
+    paddingHorizontal: 4,
   },
   switchText: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
+    lineHeight: 20,
   },
   link: {
     color: colors.primary,
-    fontSize: 13,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '700',
+    lineHeight: 20,
   },
 });

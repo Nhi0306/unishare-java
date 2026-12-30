@@ -275,8 +275,8 @@ const styles = StyleSheet.create({
   },
   smallAvatarText: {
     color: colors.primaryDark,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
   },
   bubble: {
     borderRadius: radius.lg,
@@ -296,8 +296,8 @@ const styles = StyleSheet.create({
   },
   senderName: {
     color: colors.primary,
-    fontSize: 10,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
     marginBottom: 3,
   },
   messageBody: {
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
   },
   messageTime: {
     color: colors.muted,
-    fontSize: 9,
+    fontSize: 11,
     marginTop: 4,
     textAlign: 'right',
   },
@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
   },
   inlineError: {
     color: colors.danger,
-    fontSize: 11,
+    fontSize: 12,
     paddingHorizontal: 18,
     paddingVertical: 4,
   },

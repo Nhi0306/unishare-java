@@ -63,10 +63,14 @@ export function AuthProvider({ children }) {
             JSON.stringify({ token: session.token, user: data.user }),
           );
         } catch (error) {
-          if (error?.status === 401) {
+          if (!mounted) return;
+
+          if (error?.status === 401 || error?.status === 0) {
             await clearSession();
           }
         }
+      } catch {
+        if (mounted) await clearSession();
       } finally {
         if (mounted) setLoading(false);
       }

@@ -219,26 +219,26 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.primary,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 1.4,
   },
   title: {
     color: colors.text,
     fontSize: 27,
-    fontWeight: '900',
-    letterSpacing: -0.7,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 3,
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 19,
     marginTop: 5,
   },
   inlineError: {
     color: colors.danger,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 8,
   },
   card: {
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   avatarText: {
     color: colors.primaryDark,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   cardMain: {
     flex: 1,
@@ -283,22 +283,22 @@ const styles = StyleSheet.create({
     color: colors.text,
     flex: 1,
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   time: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '600',
   },
   subject: {
     color: colors.primary,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     marginTop: 2,
   },
   preview: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     marginTop: 2,
   },
   unread: {
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
   },
   unreadText: {
     color: '#FFFFFF',
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
   },
 });

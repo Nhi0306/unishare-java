@@ -250,20 +250,20 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.primary,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 1.4,
   },
   title: {
     color: colors.text,
     fontSize: 27,
-    fontWeight: '900',
-    letterSpacing: -0.7,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 3,
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 19,
     marginTop: 5,
   },
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
   reviewText: {
     color: colors.primaryDark,
     flex: 1,
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: 17,
   },
   errorBox: {
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   errorText: {
     color: colors.danger,
     flex: 1,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
   },
   card: {
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   },
   fieldLabel: {
     color: colors.text,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '700',
     marginBottom: 8,
     marginTop: 2,
@@ -339,12 +339,12 @@ const styles = StyleSheet.create({
   },
   fileName: {
     color: colors.text,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 13,
+    fontWeight: '700',
   },
   fileMeta: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 3,
   },
   picker: {
@@ -371,12 +371,12 @@ const styles = StyleSheet.create({
   },
   pickerTitle: {
     color: colors.text,
-    fontSize: 13,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '700',
   },
   pickerHint: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 4,
   },
   changeFile: {
@@ -388,7 +388,7 @@ const styles = StyleSheet.create({
   },
   changeFileText: {
     color: colors.primary,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
   },
   submit: {
@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
   },
   note: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 16,
     marginTop: 14,
     textAlign: 'center',

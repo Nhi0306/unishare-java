@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   text: {
-    fontSize: 11,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
 });

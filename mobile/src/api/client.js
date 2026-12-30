@@ -81,6 +81,7 @@ export async function apiRequest(path, options = {}) {
     body,
     headers = {},
     auth = true,
+    timeoutMs = 30000,
   } = options;
 
   const finalHeaders = {
@@ -98,6 +99,15 @@ export async function apiRequest(path, options = {}) {
     finalHeaders['Content-Type'] = 'application/json';
   }
 
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  let timedOut = false;
+  const timer = controller && timeoutMs > 0
+    ? setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, timeoutMs)
+    : null;
+
   let response;
 
   try {
@@ -105,12 +115,22 @@ export async function apiRequest(path, options = {}) {
       method,
       headers: finalHeaders,
       body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
+      signal: controller ? controller.signal : undefined,
     });
   } catch {
+    if (timedOut) {
+      throw new ApiError(
+        'Máy chủ UniShare phản hồi quá lâu. Kiểm tra Wi-Fi, địa chỉ API và việc server Java (Spring Boot) đang chạy.',
+        0,
+      );
+    }
+
     throw new ApiError(
       'Không thể kết nối đến máy chủ UniShare. Kiểm tra Wi-Fi, địa chỉ API và việc server Java (Spring Boot) đang chạy.',
       0,
     );
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 
   const payload = await parseResponse(response);

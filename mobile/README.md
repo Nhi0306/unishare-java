@@ -100,14 +100,9 @@ Dùng `admin`, `admin2`, `admin3` trên các thiết bị khác nhau để thử
 
 > Mỗi tài khoản chỉ có một API token. Đăng nhập cùng một tài khoản trên thiết bị thứ hai sẽ làm token thiết bị đầu hết hiệu lực.
 
-## 5. Kiểm thử
+## 5. Kiểm tra ứng dụng
 
 ```powershell
-# Backend
-cd D:\hust\web\unishare-java
-D:\hust\web\tools\apache-maven-3.9.9\bin\mvn.cmd -B test
-
-# Mobile
 cd D:\hust\web\unishare-java\mobile
 npx expo-doctor
 npx expo export --platform android
@@ -139,7 +134,6 @@ mobile/
 ├── App.js
 ├── app.json
 ├── .env.example
-├── docs/TEST_CASES.md
 └── src/
     ├── api/            # client.js, unishare.js
     ├── auth/           # AuthContext

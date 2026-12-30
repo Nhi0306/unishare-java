@@ -38,18 +38,18 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: 19,
-    fontWeight: '800',
-    letterSpacing: -0.3,
+    fontWeight: '700',
+    letterSpacing: 0,
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
     marginTop: 4,
   },
   action: {
     color: colors.primary,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '700',
   },
 });

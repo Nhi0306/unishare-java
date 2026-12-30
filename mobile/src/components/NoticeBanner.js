@@ -69,11 +69,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontSize: 12,
-    fontWeight: '900',
+    fontSize: 13,
+    fontWeight: '700',
   },
   message: {
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: 17,
     marginTop: 2,
   },

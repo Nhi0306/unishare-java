@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/common :: head('Admin Dashboard')}"></head>
+<head th:replace="~{fragments/common :: head('Tổng quan quản trị')}"></head>
 <body>
 <div class="layout">
 
     <div th:replace="~{fragments/common :: adminSidebar('dashboard')}"></div>
 
     <main class="main">
-        <div th:replace="~{fragments/common :: topbar('Administration / Dashboard')}"></div>
+        <div th:replace="~{fragments/common :: topbar('Quản trị hệ thống / Tổng quan')}"></div>
 
         <div class="content">
             <div th:replace="~{fragments/common :: flash}"></div>
 
             <section class="welcome">
-                <div class="welcome-label">Administrator Workspace</div>
-                <h1>Welcome back, <span th:text="${currentUser.name}">Admin</span>!</h1>
+                <div class="welcome-label">Không gian quản trị</div>
+                <h1>Xin chào, <span th:text="${currentUser.name}">Admin</span>!</h1>
                 <p>
                     Quản lý hệ thống UniShare, theo dõi hoạt động và kiểm duyệt
                     tài liệu do sinh viên chia sẻ.
@@ -23,77 +23,84 @@
 
             <section>
                 <div class="section-heading">
-                    <h2>System Overview</h2>
-                    <p>Tổng quan dữ liệu hiện tại của UniShare.</p>
+                    <h2>Tổng quan hệ thống</h2>
+                    <p>Bấm vào từng thẻ để truy cập nhanh danh sách cần xử lý.</p>
                 </div>
 
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-top">
-                            <span class="stat-label">Total Students</span>
-                            <div class="stat-icon icon-blue">👤</div>
+                            <span class="stat-label">Tổng sinh viên</span>
+                            <span class="stat-icon icon-blue" aria-hidden="true">👤</span>
                         </div>
                         <div class="stat-number" th:text="${stats.totalStudents}">0</div>
                         <div class="stat-description">Tài khoản sinh viên đã đăng ký</div>
                     </div>
 
-                    <div class="stat-card">
+                    <a class="stat-card stat-card-link" th:href="@{/admin/documents}">
                         <div class="stat-top">
-                            <span class="stat-label">Total Documents</span>
-                            <div class="stat-icon icon-purple">▦</div>
+                            <span class="stat-label">Tổng tài liệu</span>
+                            <span class="stat-icon icon-purple" aria-hidden="true">▦</span>
                         </div>
                         <div class="stat-number" th:text="${stats.totalDocuments}">0</div>
                         <div class="stat-description">Tài liệu đã tải lên UniShare</div>
-                    </div>
+                        <span class="stat-link">Xem tất cả tài liệu <span aria-hidden="true">→</span></span>
+                    </a>
 
-                    <div class="stat-card">
+                    <a class="stat-card stat-card-link" th:href="@{/admin/documents(status='pending')}">
                         <div class="stat-top">
-                            <span class="stat-label">Pending Documents</span>
-                            <div class="stat-icon icon-orange">◷</div>
+                            <span class="stat-label">Tài liệu chờ duyệt</span>
+                            <span class="stat-icon icon-orange" aria-hidden="true">◷</span>
                         </div>
                         <div class="stat-number" th:text="${stats.pendingDocuments}">0</div>
                         <div class="stat-description">Đang chờ Admin kiểm duyệt</div>
-                    </div>
+                        <span class="stat-link">Duyệt tài liệu <span aria-hidden="true">→</span></span>
+                    </a>
 
-                    <div class="stat-card">
+                    <a class="stat-card stat-card-link" th:href="@{/admin/requests(status='pending')}">
                         <div class="stat-top">
-                            <span class="stat-label">Pending Requests</span>
-                            <div class="stat-icon icon-green">✎</div>
+                            <span class="stat-label">Yêu cầu chờ duyệt</span>
+                            <span class="stat-icon icon-green" aria-hidden="true">✎</span>
                         </div>
                         <div class="stat-number" th:text="${stats.pendingRequests}">0</div>
                         <div class="stat-description">Yêu cầu tìm tài liệu chờ duyệt</div>
-                    </div>
+                        <span class="stat-link">Duyệt yêu cầu <span aria-hidden="true">→</span></span>
+                    </a>
                 </div>
             </section>
 
             <section>
                 <div class="section-heading">
-                    <h2>Management Center</h2>
-                    <p>Truy cập các công cụ quản trị hệ thống.</p>
+                    <h2>Trung tâm quản lý</h2>
+                    <p>Chọn nhanh công việc cần xử lý.</p>
                 </div>
 
-                <div class="management-card">
-                    <div class="management-content">
-                        <div>
-                            <h3>Document Management</h3>
-                            <p>
-                                Xem, kiểm tra, phê duyệt hoặc từ chối tài liệu
-                                được sinh viên đăng tải. Khóa duyệt đảm bảo mỗi tài liệu
-                                chỉ được xử lý bởi một Admin duy nhất.
-                            </p>
-                        </div>
+                <div class="admin-tool-grid">
+                    <a class="admin-tool-card" th:href="@{/admin/documents(status='pending')}">
+                        <span class="admin-tool-icon icon-orange" aria-hidden="true">▦</span>
+                        <span class="admin-tool-copy">
+                            <strong>Duyệt tài liệu</strong>
+                            <span>Kiểm tra, phê duyệt hoặc từ chối tài liệu sinh viên đăng tải.</span>
+                            <small>
+                                <strong th:text="${stats.pendingDocuments}">0</strong>
+                                tài liệu đang chờ duyệt
+                            </small>
+                        </span>
+                        <span class="admin-tool-arrow" aria-hidden="true">→</span>
+                    </a>
 
-                        <div class="btn-row">
-                            <a class="manage-btn" th:href="@{/admin/documents}">Manage Documents →</a>
-                            <a class="manage-btn purple" th:href="@{/admin/requests}">Manage Requests →</a>
-                        </div>
-                    </div>
-
-                    <div class="pending-note">
-                        Hiện có <strong th:text="${stats.pendingDocuments}">0</strong>
-                        tài liệu và <strong th:text="${stats.pendingRequests}">0</strong>
-                        yêu cầu đang chờ Admin kiểm duyệt.
-                    </div>
+                    <a class="admin-tool-card" th:href="@{/admin/requests(status='pending')}">
+                        <span class="admin-tool-icon icon-purple" aria-hidden="true">✎</span>
+                        <span class="admin-tool-copy">
+                            <strong>Duyệt yêu cầu</strong>
+                            <span>Xem và phản hồi các yêu cầu tìm tài liệu của sinh viên.</span>
+                            <small>
+                                <strong th:text="${stats.pendingRequests}">0</strong>
+                                yêu cầu đang chờ duyệt
+                            </small>
+                        </span>
+                        <span class="admin-tool-arrow" aria-hidden="true">→</span>
+                    </a>
                 </div>
             </section>
         </div>

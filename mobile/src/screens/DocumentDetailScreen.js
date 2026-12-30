@@ -7,6 +7,7 @@ import AppButton from '../components/AppButton';
 import EmptyState from '../components/EmptyState';
 import Screen from '../components/Screen';
 import StatusBadge from '../components/StatusBadge';
+import SummaryBlock from '../components/SummaryBlock';
 import { cardShadow, colors, radius } from '../theme';
 import { formatDate, formatFileSize } from '../utils/format';
 
@@ -50,6 +51,35 @@ export default function DocumentDetailScreen({ route }) {
       active = false;
     };
   }, [initialDocument?.id]);
+
+  const summaryStatus = document?.summary_status;
+
+  useEffect(() => {
+    if (!initialDocument?.id) return undefined;
+    if (summaryStatus !== 'queued' && summaryStatus !== 'processing') {
+      return undefined;
+    }
+
+    let active = true;
+
+    const timer = setTimeout(() => {
+      api
+        .getDocument(initialDocument.id)
+        .then((result) => {
+          if (active && result?.data) {
+            setDocument(result.data);
+          }
+        })
+        .catch(() => {
+          // Keep current data; next status refresh may retry if still processing.
+        });
+    }, 3000);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [initialDocument?.id, summaryStatus]);
 
   async function handleDownload() {
     setDownloading(true);
@@ -120,6 +150,8 @@ export default function DocumentDetailScreen({ route }) {
             {document.description || 'Tài liệu này chưa có mô tả.'}
           </Text>
         </View>
+
+        <SummaryBlock document={document} />
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Thông tin tài liệu</Text>
@@ -192,20 +224,20 @@ const styles = StyleSheet.create({
   },
   categoryText: {
     color: colors.primaryDark,
-    fontSize: 11,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   title: {
     color: colors.text,
     fontSize: 25,
-    fontWeight: '900',
-    letterSpacing: -0.6,
+    fontWeight: '700',
+    letterSpacing: 0,
     lineHeight: 33,
     marginTop: 14,
   },
   date: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     marginTop: 6,
   },
   highlightRow: {
@@ -228,11 +260,11 @@ const styles = StyleSheet.create({
   highlightValue: {
     color: colors.text,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '700',
   },
   highlightLabel: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 1,
   },
   card: {
@@ -247,12 +279,12 @@ const styles = StyleSheet.create({
   cardTitle: {
     color: colors.text,
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '700',
     marginBottom: 10,
   },
   description: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 21,
   },
   infoRow: {
@@ -273,14 +305,14 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     color: colors.muted,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
     width: 82,
   },
   infoValue: {
     color: colors.text,
     flex: 1,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
     textAlign: 'right',
   },
@@ -296,12 +328,12 @@ const styles = StyleSheet.create({
   pendingText: {
     color: colors.warning,
     flex: 1,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
   },
   note: {
     color: colors.muted,
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 16,
     marginTop: 18,
     textAlign: 'center',

@@ -1,6 +1,7 @@
 target/
 data/
 storage/
+logs/
 *.log
 
 # Expo / React Native mobile app
@@ -18,3 +19,8 @@ mobile/android/
 *.iml
 .DS_Store
 Thumbs.db
+
+# Backend secrets (OpenRouter API key)
+.env
+.env.*
+!.env.example

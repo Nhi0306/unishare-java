@@ -63,6 +63,38 @@
 
                     <p class="description" th:if="${doc.description}" th:text="${doc.description}"></p>
 
+                    <div class="ai-summary" th:if="${!#strings.isEmpty(doc.summary)}"
+                         th:with="summaryStatus=${doc.effectiveSummaryStatus.name()}">
+                        <div class="ai-summary-head">
+                            <strong>✨ Tóm tắt AI (tiếng Việt)</strong>
+                            <span class="ai-summary-lang" th:if="${!#strings.isEmpty(doc.sourceLanguageName)}">
+                                · Ngôn ngữ tài liệu:
+                                <span th:text="${doc.sourceLanguageName}">Tiếng Anh</span>
+                            </span>
+                        </div>
+
+                        <p class="ai-summary-text" th:text="${doc.summary}">Nội dung tóm tắt...</p>
+
+                        <ul class="ai-summary-points"
+                            th:if="${doc.summaryPointList != null and !doc.summaryPointList.isEmpty()}">
+                            <li th:each="point : ${doc.summaryPointList}" th:text="${point}">Ý chính</li>
+                        </ul>
+                    </div>
+
+                    <div class="ai-summary" th:if="${#strings.isEmpty(doc.summary)}">
+                        <div class="ai-summary-head">
+                            <strong>✨ Tóm tắt AI (tiếng Việt)</strong>
+                        </div>
+                        <p class="ai-summary-status"
+                           th:text="${doc.effectiveSummaryStatus.name() == 'QUEUED' or doc.effectiveSummaryStatus.name() == 'PROCESSING'}
+                                    ? 'Đang tạo tóm tắt bằng AI, vui lòng chờ trong giây lát...'
+                                    : (${doc.effectiveSummaryStatus.name() == 'NO_TEXT'}
+                                        ? 'Không trích xuất được chữ từ tài liệu này (có thể là PDF quét).'
+                                        : 'Tài liệu này chưa có tóm tắt AI.')">
+                            Tài liệu này chưa có tóm tắt AI.
+                        </p>
+                    </div>
+
                     <div class="download-area">
                         <a class="btn" th:href="@{/student/library/{id}/download(id=${doc.id})}">
                             Download Document

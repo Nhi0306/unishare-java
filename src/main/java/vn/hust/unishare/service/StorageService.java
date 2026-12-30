@@ -66,6 +66,17 @@ public class StorageService {
         return Files.exists(safeResolve(storedName));
     }
 
+    /** Duong dan tuyet doi an toan cua file da luu, dung de doc noi dung tom tat. */
+    public Path pathOf(String storedName) {
+        Path file = safeResolve(storedName);
+
+        if (!Files.exists(file) || !Files.isRegularFile(file)) {
+            throw new ResourceNotFoundException("Không tìm thấy file tài liệu.");
+        }
+
+        return file;
+    }
+
     /** Chan tan cong path traversal (../../etc/passwd). */
     private Path safeResolve(String storedName) {
         Path resolved = root.resolve(storedName).normalize();

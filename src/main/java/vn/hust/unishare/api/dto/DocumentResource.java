@@ -7,6 +7,7 @@ import vn.hust.unishare.domain.Document;
 import vn.hust.unishare.domain.ReviewStatus;
 
 import java.time.Instant;
+import java.util.List;
 
 @Getter
 @Builder
@@ -47,6 +48,33 @@ public class DocumentResource {
     @JsonProperty("reviewed_at")
     private final Instant reviewedAt;
 
+    // ===== Tóm tắt AI =====
+    private final String summary;
+
+    @JsonProperty("summary_points")
+    private final List<String> summaryPoints;
+
+    @JsonProperty("summary_status")
+    private final String summaryStatus;
+
+    @JsonProperty("summary_status_label")
+    private final String summaryStatusLabel;
+
+    @JsonProperty("summary_error")
+    private final String summaryError;
+
+    @JsonProperty("source_language")
+    private final String sourceLanguage;
+
+    @JsonProperty("source_language_name")
+    private final String sourceLanguageName;
+
+    @JsonProperty("summary_generated_at")
+    private final Instant summaryGeneratedAt;
+
+    @JsonProperty("summary_model")
+    private final String summaryModel;
+
     public static DocumentResource from(Document document) {
         return from(document, false);
     }
@@ -76,6 +104,15 @@ public class DocumentResource {
                         : null)
                 .reviewedBy(UserResource.Summary.from(document.getReviewedBy()))
                 .reviewedAt(document.getReviewedAt())
+                .summary(document.getSummary())
+                .summaryPoints(document.getSummaryPointList())
+                .summaryStatus(document.getEffectiveSummaryStatus().getCode())
+                .summaryStatusLabel(document.getEffectiveSummaryStatus().getLabel())
+                .summaryError(adminView ? document.getSummaryError() : null)
+                .sourceLanguage(document.getSourceLanguage())
+                .sourceLanguageName(document.getSourceLanguageName())
+                .summaryGeneratedAt(document.getSummaryGeneratedAt())
+                .summaryModel(adminView ? document.getSummaryModel() : null)
                 .build();
     }
 }

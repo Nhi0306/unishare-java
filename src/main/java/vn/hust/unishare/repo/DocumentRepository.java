@@ -6,10 +6,12 @@ import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 import vn.hust.unishare.domain.Document;
 import vn.hust.unishare.domain.ReviewStatus;
+import vn.hust.unishare.domain.SummaryStatus;
 import vn.hust.unishare.domain.User;
 
 import javax.persistence.LockModeType;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -79,4 +81,8 @@ public interface DocumentRepository extends JpaRepository<Document, Long> {
     long countByUserId(Long userId);
 
     long countByUserIdAndStatus(Long userId, ReviewStatus status);
+
+    /** Danh sach tai lieu can tao tom tat (chua co hoac tung loi). */
+    @Query("select d from Document d where d.summaryStatus is null or d.summaryStatus in :statuses")
+    List<Document> findBySummaryStatusNullOrIn(@Param("statuses") Collection<SummaryStatus> statuses);
 }

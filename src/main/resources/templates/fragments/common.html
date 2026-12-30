@@ -16,11 +16,11 @@
     </a>
 
     <div class="menu-group">
-        <div class="menu-label">Main menu</div>
+        <div class="menu-label">Menu chính</div>
 
         <a class="nav-link" th:classappend="${active == 'dashboard'} ? ' active'"
            th:href="@{/student/dashboard}">
-            <span class="nav-icon">⌂</span><span>Dashboard</span>
+            <span class="nav-icon">⌂</span><span>Tổng quan</span>
         </a>
 
         <a class="nav-link" th:classappend="${active == 'library'} ? ' active'"
@@ -77,7 +77,7 @@
             <div>
                 <div class="sidebar-user-name"
                      th:text="${currentUser != null ? currentUser.name : 'Sinh viên'}">Sinh viên</div>
-                <div class="sidebar-user-role">Student Account</div>
+                <div class="sidebar-user-role">Tài khoản sinh viên</div>
             </div>
         </div>
 
@@ -97,11 +97,11 @@
     </a>
 
     <div class="menu-group">
-        <div class="menu-label">Administration</div>
+        <div class="menu-label">Quản trị</div>
 
         <a class="nav-link" th:classappend="${active == 'dashboard'} ? ' active'"
            th:href="@{/admin/dashboard}">
-            <span class="nav-icon">⌂</span><span>Dashboard</span>
+            <span class="nav-icon">⌂</span><span>Tổng quan</span>
         </a>
 
         <a class="nav-link" th:classappend="${active == 'documents'} ? ' active'"
@@ -126,7 +126,7 @@
             <div>
                 <div class="sidebar-user-name"
                      th:text="${currentUser != null ? currentUser.name : 'Quản trị viên'}">Quản trị viên</div>
-                <div class="sidebar-user-role">Administrator</div>
+                <div class="sidebar-user-role">Quản trị viên</div>
             </div>
         </div>
 
@@ -146,7 +146,7 @@
         <div class="avatar" th:text="${currentUser != null ? currentUser.initial : 'U'}">U</div>
         <div>
             <div class="user-name" th:text="${currentUser != null ? currentUser.name : ''}">User</div>
-            <div class="user-role" th:text="${isAdmin} ? 'Administrator' : 'Student Account'">Student Account</div>
+            <div class="user-role" th:text="${isAdmin} ? 'Quản trị viên' : 'Tài khoản sinh viên'">Tài khoản sinh viên</div>
         </div>
     </div>
 </header>

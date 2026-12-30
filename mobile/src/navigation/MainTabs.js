@@ -60,7 +60,7 @@ export default function MainTabs() {
         tabBarInactiveTintColor: colors.muted,
         tabBarLabel: tabLabels[route.name],
         tabBarLabelStyle: {
-          fontSize: 9,
+          fontSize: 11,
           fontWeight: '700',
         },
         tabBarStyle: {

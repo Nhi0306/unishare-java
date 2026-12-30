@@ -66,6 +66,7 @@ export default function ForgotPasswordScreen({ navigation }) {
 
       <AppButton
         loading={loading}
+        loadingTitle="Đang gửi mã..."
         onPress={handleSubmit}
         style={styles.submit}
         title="Gửi mã đặt lại mật khẩu"
@@ -94,8 +95,8 @@ const styles = StyleSheet.create({
   errorText: {
     color: colors.danger,
     flex: 1,
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 19,
   },
   submit: {
     marginTop: 4,
@@ -103,17 +104,21 @@ const styles = StyleSheet.create({
   switchRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 5,
+    flexWrap: 'wrap',
+    gap: 6,
     justifyContent: 'center',
     marginTop: 18,
+    paddingHorizontal: 4,
   },
   switchText: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
+    lineHeight: 20,
   },
   link: {
     color: colors.primary,
-    fontSize: 13,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '700',
+    lineHeight: 20,
   },
 });

@@ -7,9 +7,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import vn.hust.unishare.api.dto.*;
+import vn.hust.unishare.domain.Document;
 import vn.hust.unishare.domain.ReviewStatus;
 import vn.hust.unishare.security.AppUserPrincipal;
 import vn.hust.unishare.service.*;
+
+import org.springframework.data.domain.Page;
 
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -35,6 +38,7 @@ public class ApiAdminController {
     private final DocumentService documentService;
     private final DocumentRequestService requestService;
     private final ApprovalService approvalService;
+    private final DocumentSummaryService documentSummaryService;
 
     @GetMapping("/dashboard")
     public Map<String, Object> dashboard() {
@@ -47,10 +51,12 @@ public class ApiAdminController {
         stats.put("total_requests", admin.get("totalRequests"));
         stats.put("pending_requests", admin.get("pendingRequests"));
 
+        Page<Document> pendingDocuments = documentService.adminList(ReviewStatus.PENDING, 1);
+        documentSummaryService.queueMissing(pendingDocuments.getContent());
+
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("stats", stats);
-        body.put("pending_documents", documentService
-                .adminList(ReviewStatus.PENDING, 1).getContent()
+        body.put("pending_documents", pendingDocuments.getContent()
                 .stream().map(document -> DocumentResource.from(document, true))
                 .collect(Collectors.toList()));
         body.put("pending_requests", requestService
@@ -66,9 +72,39 @@ public class ApiAdminController {
             @RequestParam(value = "status", required = false) String status,
             @RequestParam(value = "page", defaultValue = "1") int page) {
 
-        return PageResponse.of(
-                documentService.adminList(parseStatus(status), page),
-                document -> DocumentResource.from(document, true));
+        Page<Document> documents = documentService.adminList(parseStatus(status), page);
+
+        // Tai lieu cu chua co tom tat se tu dong duoc xep hang khi admin xem danh sach.
+        documentSummaryService.queueMissing(documents.getContent());
+
+        return PageResponse.of(documents, document -> DocumentResource.from(document, true));
+    }
+
+    @PostMapping("/documents/{id}/summarize")
+    public Map<String, Object> summarizeDocument(@PathVariable Long id) {
+        boolean queued = documentSummaryService.requestSummary(id, true);
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("success", true);
+        body.put("queued", queued);
+        body.put("message", queued
+                ? "Đã xếp hàng tạo tóm tắt AI. Vui lòng chờ trong giây lát."
+                : "Không thể bắt đầu tóm tắt lúc này (tài liệu đang xử lý hoặc chưa cấu hình OPENROUTER_API_KEY).");
+        body.put("data", DocumentResource.from(documentService.getDetailed(id), true));
+        return body;
+    }
+
+    @PostMapping("/documents/summarize-missing")
+    public Map<String, Object> summarizeMissingDocuments() {
+        int queued = documentSummaryService.queueAllMissing();
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("success", queued > 0);
+        body.put("queued", queued);
+        body.put("message", queued > 0
+                ? "Đã xếp hàng tóm tắt " + queued + " tài liệu cũ còn thiếu."
+                : "Không có tài liệu nào cần tóm tắt hoặc chưa cấu hình OPENROUTER_API_KEY trong .env.");
+        return body;
     }
 
     @GetMapping("/documents/{id}")

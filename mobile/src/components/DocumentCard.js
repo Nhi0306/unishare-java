@@ -44,6 +44,36 @@ export default function DocumentCard({
           </Text>
         ) : null}
 
+        {!compact && document.summary ? (
+          <View style={styles.summaryBox}>
+            <View style={styles.summaryHeader}>
+              <Ionicons color={colors.primary} name="sparkles-outline" size={14} />
+              <Text style={styles.summaryTitle}>Tóm tắt AI</Text>
+              {document.source_language_name ? (
+                <Text numberOfLines={1} style={styles.summaryLanguage}>
+                  · Ngôn ngữ: {document.source_language_name}
+                </Text>
+              ) : null}
+            </View>
+            <Text numberOfLines={4} style={styles.summaryText}>
+              {document.summary}
+            </Text>
+          </View>
+        ) : null}
+
+        {!compact &&
+        !document.summary &&
+        (document.summary_status === 'queued' ||
+          document.summary_status === 'processing') ? (
+          <View style={styles.summaryBox}>
+            <View style={styles.summaryHeader}>
+              <Ionicons color={colors.primary} name="sparkles-outline" size={14} />
+              <Text style={styles.summaryTitle}>Tóm tắt AI</Text>
+            </View>
+            <Text style={styles.summaryLoading}>Đang tạo tóm tắt bằng AI...</Text>
+          </View>
+        ) : null}
+
         <View style={styles.metaRow}>
           <Ionicons color={colors.muted} name="person-outline" size={13} />
           <Text numberOfLines={1} style={styles.metaText}>
@@ -146,21 +176,56 @@ const styles = StyleSheet.create({
   },
   categoryText: {
     color: colors.primaryDark,
-    fontSize: 11,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   title: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '800',
-    letterSpacing: -0.2,
+    fontWeight: '700',
+    letterSpacing: 0,
     lineHeight: 22,
   },
   description: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
     marginTop: 6,
+  },
+  summaryBox: {
+    backgroundColor: '#F8FAFC',
+    borderColor: colors.blueLight,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    marginTop: 10,
+    padding: 10,
+  },
+  summaryHeader: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 5,
+    marginBottom: 5,
+  },
+  summaryTitle: {
+    color: colors.text,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  summaryLanguage: {
+    color: colors.primaryDark,
+    flexShrink: 1,
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  summaryText: {
+    color: '#334155',
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  summaryLoading: {
+    color: colors.muted,
+    fontSize: 12,
+    lineHeight: 17,
   },
   metaRow: {
     alignItems: 'center',
@@ -174,7 +239,7 @@ const styles = StyleSheet.create({
   metaText: {
     color: colors.muted,
     flexShrink: 1,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   footer: {
@@ -197,7 +262,7 @@ const styles = StyleSheet.create({
   fileName: {
     color: colors.muted,
     flex: 1,
-    fontSize: 11,
+    fontSize: 12,
   },
   downloadButton: {
     alignItems: 'center',
@@ -210,7 +275,7 @@ const styles = StyleSheet.create({
   },
   downloadText: {
     color: colors.primary,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 13,
+    fontWeight: '700',
   },
 });

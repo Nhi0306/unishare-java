@@ -36,6 +36,7 @@ export default function AppButton({
   onPress,
   variant = 'primary',
   loading = false,
+  loadingTitle = 'Đang xử lý...',
   disabled = false,
   icon,
   style,
@@ -48,7 +49,7 @@ export default function AppButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={title}
+      accessibilityLabel={loading ? loadingTitle : title}
       disabled={isDisabled}
       onPress={onPress}
       style={({ pressed }) => [
@@ -59,29 +60,26 @@ export default function AppButton({
           borderColor: palette.border,
         },
         pressed && !isDisabled && styles.pressed,
-        isDisabled && styles.disabled,
+        disabled && !loading && styles.disabled,
+        loading && styles.loading,
         style,
       ]}
     >
       {loading ? (
         <ActivityIndicator color={palette.text} size="small" />
-      ) : (
-        <>
-          {icon ? (
-            <Ionicons color={palette.text} name={icon} size={compact ? 16 : 18} />
-          ) : null}
-          <Text
-            style={[
-              styles.text,
-              compact && styles.compactText,
-              { color: palette.text },
-              textStyle,
-            ]}
-          >
-            {title}
-          </Text>
-        </>
-      )}
+      ) : icon ? (
+        <Ionicons color={palette.text} name={icon} size={compact ? 16 : 18} />
+      ) : null}
+      <Text
+        style={[
+          styles.text,
+          compact && styles.compactText,
+          { color: palette.text },
+          textStyle,
+        ]}
+      >
+        {loading ? loadingTitle : title}
+      </Text>
     </Pressable>
   );
 }
@@ -94,7 +92,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     justifyContent: 'center',
-    minHeight: 50,
+    minHeight: 52,
     paddingHorizontal: 18,
   },
   compact: {
@@ -106,12 +104,15 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   compactText: {
-    fontSize: 13,
+    fontSize: 14,
   },
   pressed: {
     opacity: 0.75,
   },
   disabled: {
     opacity: 0.55,
+  },
+  loading: {
+    opacity: 0.86,
   },
 });

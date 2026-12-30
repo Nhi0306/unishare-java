@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
   },
   message: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     marginTop: 12,
   },
 });

@@ -199,15 +199,15 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.primary,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 1.4,
   },
   title: {
     color: colors.text,
     fontSize: 25,
-    fontWeight: '900',
-    letterSpacing: -0.6,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 3,
   },
   countPill: {
@@ -218,8 +218,8 @@ const styles = StyleSheet.create({
   },
   countText: {
     color: colors.primaryDark,
-    fontSize: 10,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   uploadButton: {
     alignItems: 'center',
@@ -234,15 +234,15 @@ const styles = StyleSheet.create({
   },
   uploadText: {
     color: colors.primary,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 13,
+    fontWeight: '700',
   },
   pressed: {
     opacity: 0.75,
   },
   inlineError: {
     color: colors.danger,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 8,
   },
   footerLoader: {

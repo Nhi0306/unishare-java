@@ -7,14 +7,14 @@
     <div th:replace="~{fragments/common :: adminSidebar('documents')}"></div>
 
     <main class="main">
-        <div th:replace="~{fragments/common :: topbar('Administration / Manage Documents')}"></div>
+        <div th:replace="~{fragments/common :: topbar('Quản trị hệ thống / Duyệt tài liệu')}"></div>
 
         <div class="content">
             <div th:replace="~{fragments/common :: flash}"></div>
 
             <div class="page-heading">
                 <div>
-                    <h1>Manage Documents</h1>
+                    <h1>Duyệt tài liệu</h1>
                     <p>Quản lý và phê duyệt tài liệu sinh viên.</p>
                 </div>
 
@@ -29,8 +29,15 @@
                     <option value="approved" th:selected="${statusFilter == 'approved'}">Đã phê duyệt</option>
                     <option value="rejected" th:selected="${statusFilter == 'rejected'}">Đã từ chối</option>
                 </select>
-                <button class="btn btn-sm" type="submit">Apply Filter</button>
-                <a class="btn btn-sm btn-secondary" th:href="@{/admin/documents}">Reset</a>
+                <button class="btn btn-sm" type="submit">Lọc</button>
+                <a class="btn btn-sm btn-secondary" th:href="@{/admin/documents}">Đặt lại</a>
+            </form>
+
+            <form method="post" th:action="@{/admin/documents/summarize-missing}" class="admin-batch-form">
+                <button class="btn btn-sm btn-secondary" type="submit">
+                    ✨ Tạo tóm tắt cho tài liệu cũ còn thiếu
+                </button>
+                <span class="admin-batch-hint">Tài liệu chưa có tóm tắt sẽ tự xếp hàng khi mở trang này.</span>
             </form>
 
             <div class="alert alert-info">
@@ -45,23 +52,72 @@
                         <h3 th:text="${doc.title}">Tên tài liệu</h3>
 
                         <div class="doc-meta">
-                            <span><strong>Student:</strong>
-                                <span th:text="${doc.user != null ? doc.user.name : 'Unknown'}">Unknown</span>
+                            <span><strong>Sinh viên:</strong>
+                                <span th:text="${doc.user != null ? doc.user.name : 'Không xác định'}">Không xác định</span>
                             </span>
                             <span><strong>Email:</strong>
-                                <span th:text="${doc.user != null ? doc.user.email : 'Unknown'}">Unknown</span>
+                                <span th:text="${doc.user != null ? doc.user.email : 'Không xác định'}">Không xác định</span>
                             </span>
-                            <span><strong>Category:</strong>
+                            <span><strong>Danh mục:</strong>
                                 <span th:text="${doc.category != null ? doc.category.name : 'Chưa phân loại'}">Chưa phân loại</span>
                             </span>
-                            <span><strong>File:</strong> <span th:text="${doc.originalName}">file.pdf</span></span>
-                            <span><strong>Upload:</strong>
+                            <span><strong>Tệp:</strong> <span th:text="${doc.originalName}">file.pdf</span></span>
+                            <span><strong>Đăng lúc:</strong>
                                 <span th:text="${#temporals.format(doc.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026</span>
                             </span>
                             <span><strong>Lượt tải:</strong> <span th:text="${doc.downloadCount}">0</span></span>
                         </div>
 
                         <p class="request-description" th:if="${doc.description}" th:text="${doc.description}"></p>
+
+                        <div class="ai-summary" th:with="summaryStatus=${doc.effectiveSummaryStatus.name()}">
+                            <div class="ai-summary-head">
+                                <strong>✨ Tóm tắt AI (tiếng Việt)</strong>
+                                <span class="ai-summary-lang" th:if="${!#strings.isEmpty(doc.sourceLanguageName)}">
+                                    · Ngôn ngữ tài liệu:
+                                    <span th:text="${doc.sourceLanguageName}">Tiếng Anh</span>
+                                </span>
+                                <span class="ai-badge"
+                                      th:classappend="${summaryStatus == 'READY' ? ' ready' : (summaryStatus == 'FAILED' or summaryStatus == 'NO_TEXT' ? ' error' : ' pending')}"
+                                      th:text="${doc.effectiveSummaryStatus.label}">Sẵn sàng</span>
+                            </div>
+
+                            <p class="ai-summary-status"
+                               th:if="${summaryStatus == 'QUEUED' or summaryStatus == 'PROCESSING'}">
+                                Đang tạo tóm tắt bằng AI, vui lòng chờ trong giây lát...
+                            </p>
+
+                            <p class="ai-summary-status error" th:if="${summaryStatus == 'NO_TEXT'}">
+                                Không trích xuất được chữ từ tài liệu này (có thể là PDF quét hoặc file chỉ chứa ảnh).
+                                Hệ thống chưa hỗ trợ OCR.
+                            </p>
+
+                            <p class="ai-summary-status error" th:if="${summaryStatus == 'FAILED'}"
+                               th:text="${!#strings.isEmpty(doc.summaryError) ? doc.summaryError : 'Chưa tạo được tóm tắt cho tài liệu này.'}">
+                                Lỗi tóm tắt
+                            </p>
+
+                            <p class="ai-summary-status" th:if="${summaryStatus == 'NONE'}">
+                                Tài liệu chưa có tóm tắt.
+                            </p>
+
+                            <p class="ai-summary-text" th:if="${!#strings.isEmpty(doc.summary)}"
+                               th:text="${doc.summary}">Nội dung tóm tắt...</p>
+
+                            <ul class="ai-summary-points"
+                                th:if="${doc.summaryPointList != null and !doc.summaryPointList.isEmpty()}">
+                                <li th:each="point : ${doc.summaryPointList}" th:text="${point}">Ý chính</li>
+                            </ul>
+
+                            <form class="ai-summary-actions"
+                                  th:if="${summaryStatus != 'QUEUED' and summaryStatus != 'PROCESSING'}"
+                                  th:action="@{/admin/documents/{id}/summarize(id=${doc.id})}" method="post">
+                                <button class="btn btn-sm btn-secondary" type="submit"
+                                        th:text="${summaryStatus == 'READY' or summaryStatus == 'FAILED'} ? 'Tạo lại tóm tắt AI' : 'Tạo tóm tắt AI'">
+                                    Tạo tóm tắt AI
+                                </button>
+                            </form>
+                        </div>
 
                         <div class="admin-note" th:if="${doc.reviewedBy != null}">
                             Được xử lý bởi <strong th:text="${doc.reviewedBy.name}">Admin</strong>
@@ -75,18 +131,18 @@
                         <div class="btn-row">
                             <a class="btn btn-sm btn-secondary"
                                th:href="@{/admin/documents/{id}/download(id=${doc.id})}">
-                                Download
+                                Tải xuống
                             </a>
 
                             <form th:if="${doc.status.name() == 'PENDING'}"
                                   th:action="@{/admin/documents/{id}/approve(id=${doc.id})}" method="post">
-                                <button class="btn btn-sm btn-approve" type="submit">Approve</button>
+                                <button class="btn btn-sm btn-approve" type="submit">Duyệt</button>
                             </form>
 
                             <form th:if="${doc.status.name() == 'PENDING'}"
                                   th:action="@{/admin/documents/{id}/reject(id=${doc.id})}" method="post"
                                   onsubmit="return confirm('Bạn có chắc muốn từ chối tài liệu này?');">
-                                <button class="btn btn-sm btn-reject" type="submit">Reject</button>
+                                <button class="btn btn-sm btn-reject" type="submit">Từ chối</button>
                             </form>
                         </div>
                     </div>
@@ -102,5 +158,8 @@
         </div>
     </main>
 </div>
+<script th:if="${hasProcessingSummaries}" th:inline="javascript">
+    window.setTimeout(function () { window.location.reload(); }, 4000);
+</script>
 </body>
 </html>

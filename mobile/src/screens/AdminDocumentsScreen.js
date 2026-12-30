@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -22,6 +22,7 @@ import LoadingView from '../components/LoadingView';
 import NoticeBanner from '../components/NoticeBanner';
 import Screen from '../components/Screen';
 import StatusBadge from '../components/StatusBadge';
+import SummaryBlock from '../components/SummaryBlock';
 import { cardShadow, colors, radius } from '../theme';
 import { formatDateTime, formatFileSize } from '../utils/format';
 
@@ -39,6 +40,8 @@ function AdminDocumentCard({
   onApprove,
   onReject,
   onDownload,
+  onRegenerate,
+  regenerating,
 }) {
   const pending = document.status === 'pending';
   const approving = busyAction === `approve-${document.id}`;
@@ -62,6 +65,13 @@ function AdminDocumentCard({
           {document.description}
         </Text>
       ) : null}
+
+      <SummaryBlock
+        document={document}
+        isAdmin
+        onRegenerate={onRegenerate}
+        regenerating={regenerating}
+      />
 
       <View style={styles.metaRow}>
         <Ionicons color={colors.muted} name="person-outline" size={13} />
@@ -148,16 +158,21 @@ export default function AdminDocumentsScreen() {
   const [notice, setNotice] = useState(null);
   const [busyAction, setBusyAction] = useState(null);
   const [downloadingId, setDownloadingId] = useState(null);
+  const [regeneratingId, setRegeneratingId] = useState(null);
 
   const fetchDocuments = useCallback(
     async (targetPage = 1, mode = 'replace') => {
+      const silent = mode === 'silent';
+
       if (mode === 'replace') {
         setLoading(true);
-      } else {
+      } else if (mode === 'append') {
         setLoadingMore(true);
       }
 
-      setError(null);
+      if (!silent) {
+        setError(null);
+      }
 
       try {
         const result = await api.getAdminDocuments({ status: filter, page: targetPage });
@@ -169,15 +184,18 @@ export default function AdminDocumentsScreen() {
           setDocuments(items);
         }
 
+        setError(null);
         setPage(result.meta?.current_page ?? targetPage);
         setLastPage(result.meta?.last_page ?? 1);
         setTotal(result.meta?.total ?? items.length);
       } catch (requestError) {
         setError(requestError.message);
       } finally {
-        setLoading(false);
-        setLoadingMore(false);
-        setRefreshing(false);
+        if (!silent) {
+          setLoading(false);
+          setLoadingMore(false);
+          setRefreshing(false);
+        }
       }
     },
     [filter],
@@ -188,6 +206,20 @@ export default function AdminDocumentsScreen() {
       fetchDocuments(1, 'replace');
     }, [fetchDocuments]),
   );
+
+  const hasPendingSummaries = documents.some((item) =>
+    ['none', 'queued', 'processing'].includes(item.summary_status || 'none'),
+  );
+
+  useEffect(() => {
+    if (!hasPendingSummaries || loading) return undefined;
+
+    const timer = setTimeout(() => {
+      fetchDocuments(1, 'silent');
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [documents, fetchDocuments, hasPendingSummaries, loading]);
 
   async function decide(document, action) {
     setBusyAction(`${action}-${document.id}`);
@@ -260,6 +292,35 @@ export default function AdminDocumentsScreen() {
       });
     } finally {
       setDownloadingId(null);
+    }
+  }
+
+  async function handleRegenerateSummary(document) {
+    setRegeneratingId(document.id);
+    setNotice(null);
+
+    try {
+      const result = await api.regenerateAdminDocumentSummary(document.id);
+
+      setNotice({
+        type: result?.queued ? 'success' : 'warning',
+        title: result?.queued ? 'Đã xếp hàng tóm tắt' : 'Chưa thể tóm tắt',
+        message:
+          result?.message ||
+          (result?.queued
+            ? 'AI đang tạo tóm tắt, màn hình sẽ tự cập nhật khi xong.'
+            : 'Không thể bắt đầu tóm tắt lúc này.'),
+      });
+
+      await fetchDocuments(1, 'replace');
+    } catch (requestError) {
+      setNotice({
+        type: 'error',
+        title: 'Không thể tạo tóm tắt',
+        message: requestError.message,
+      });
+    } finally {
+      setRegeneratingId(null);
     }
   }
 
@@ -379,7 +440,9 @@ export default function AdminDocumentsScreen() {
             downloading={downloadingId === item.id}
             onApprove={() => confirmDecision(item, 'approve')}
             onDownload={() => handleDownload(item)}
+            onRegenerate={() => handleRegenerateSummary(item)}
             onReject={() => confirmDecision(item, 'reject')}
+            regenerating={regeneratingId === item.id}
           />
         )}
         showsVerticalScrollIndicator={false}
@@ -399,20 +462,20 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.primary,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 1.4,
   },
   title: {
     color: colors.text,
     fontSize: 27,
-    fontWeight: '900',
-    letterSpacing: -0.7,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 3,
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 19,
     marginTop: 5,
   },
@@ -434,20 +497,20 @@ const styles = StyleSheet.create({
   },
   filterText: {
     color: colors.muted,
-    fontSize: 11,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   filterTextActive: {
     color: '#FFFFFF',
   },
   resultText: {
     color: colors.muted,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   inlineError: {
     color: colors.danger,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 8,
   },
   footerLoader: {
@@ -478,19 +541,19 @@ const styles = StyleSheet.create({
   },
   categoryText: {
     color: colors.primaryDark,
-    fontSize: 11,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '700',
   },
   cardTitle: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '800',
-    letterSpacing: -0.2,
+    fontWeight: '700',
+    letterSpacing: 0,
     lineHeight: 22,
   },
   cardDescription: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
     marginTop: 6,
   },
@@ -506,12 +569,12 @@ const styles = StyleSheet.create({
   metaText: {
     color: colors.muted,
     flexShrink: 1,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   metaDot: {
     color: colors.muted,
-    fontSize: 11,
+    fontSize: 12,
   },
   reviewerNote: {
     alignItems: 'flex-start',
@@ -525,11 +588,11 @@ const styles = StyleSheet.create({
   reviewerText: {
     color: colors.primaryDark,
     flex: 1,
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 16,
   },
   reviewerName: {
-    fontWeight: '900',
+    fontWeight: '700',
   },
   cardActions: {
     flexDirection: 'row',

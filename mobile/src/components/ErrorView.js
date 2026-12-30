@@ -46,12 +46,12 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: 17,
-    fontWeight: '800',
+    fontWeight: '700',
     textAlign: 'center',
   },
   message: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 20,
     marginTop: 7,
     textAlign: 'center',

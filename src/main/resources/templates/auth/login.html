@@ -11,8 +11,8 @@
         </div>
 
         <div class="brand-content">
-            <div class="eyebrow">Your academic community</div>
-            <h1>Learn together.<br>Grow together.</h1>
+            <div class="eyebrow">Cộng đồng học thuật của bạn</div>
+            <h1>Học cùng nhau.<br>Tiến bộ cùng nhau.</h1>
             <p>
                 Khám phá, chia sẻ và kết nối tri thức.
                 Một không gian học tập dành cho cộng đồng sinh viên.
@@ -24,7 +24,7 @@
         </div>
 
         <div class="brand-footer">
-            © <span th:text="${currentYear}">2026</span> UniShare. All rights reserved.
+            © <span th:text="${currentYear}">2026</span> UniShare. Bảo lưu mọi quyền.
         </div>
     </section>
 
@@ -32,7 +32,7 @@
         <div class="form-box">
             <div class="mobile-brand">UniShare.</div>
 
-            <h2>Welcome back</h2>
+            <h2>Chào mừng trở lại</h2>
             <p class="subtitle">Đăng nhập để tiếp tục hành trình học tập của bạn.</p>
 
             <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
@@ -40,18 +40,18 @@
 
             <form th:action="@{/login}" method="post">
                 <div class="field">
-                    <label for="email">Email address</label>
+                    <label for="email">Địa chỉ email</label>
                     <input id="email" type="email" name="email"
                            placeholder="name@example.com" autocomplete="email" required autofocus>
                 </div>
 
                 <div class="field">
-                    <label for="password">Password</label>
+                    <label for="password">Mật khẩu</label>
                     <div class="input-wrap">
                         <input id="password" class="password-input" type="password" name="password"
-                               placeholder="Enter your password" autocomplete="current-password" required>
+                               placeholder="Nhập mật khẩu của bạn" autocomplete="current-password" required>
                         <button type="button" class="toggle-password"
-                                onclick="togglePassword('password', this)">Show</button>
+                                onclick="togglePassword('password', this)">Hiện</button>
                     </div>
                 </div>
 
@@ -59,12 +59,12 @@
                     <a th:href="@{/forgot-password}">Quên mật khẩu?</a>
                 </div>
 
-                <button class="submit-btn" type="submit">Sign in to UniShare →</button>
+                <button class="submit-btn" type="submit">Đăng nhập vào UniShare →</button>
             </form>
 
             <div class="auth-footer">
-                Don't have an account?
-                <a th:href="@{/register}">Create an account</a>
+                Chưa có tài khoản?
+                <a th:href="@{/register}">Tạo tài khoản</a>
             </div>
         </div>
     </main>
@@ -75,7 +75,7 @@
         const input = document.getElementById(id);
         const isPassword = input.type === 'password';
         input.type = isPassword ? 'text' : 'password';
-        button.textContent = isPassword ? 'Hide' : 'Show';
+        button.textContent = isPassword ? 'Ẩn' : 'Hiện';
     }
 </script>
 </body>

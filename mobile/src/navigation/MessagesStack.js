@@ -15,7 +15,7 @@ export default function MessagesStack() {
         headerShadowVisible: false,
         headerStyle: { backgroundColor: colors.surface },
         headerTintColor: colors.text,
-        headerTitleStyle: { fontSize: 16, fontWeight: '800' },
+        headerTitleStyle: { fontSize: 16, fontWeight: '700' },
       }}
     >
       <Stack.Screen

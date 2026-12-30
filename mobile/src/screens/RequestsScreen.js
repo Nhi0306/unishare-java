@@ -229,20 +229,20 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.primary,
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 1.4,
   },
   title: {
     color: colors.text,
     fontSize: 27,
-    fontWeight: '900',
-    letterSpacing: -0.7,
+    fontWeight: '700',
+    letterSpacing: 0,
     marginTop: 3,
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 19,
     marginTop: 5,
   },
@@ -274,22 +274,22 @@ const styles = StyleSheet.create({
   },
   segmentText: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
   },
   segmentTextActive: {
     color: colors.primary,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   resultText: {
     color: colors.muted,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
     marginTop: 12,
   },
   inlineError: {
     color: colors.danger,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 8,
   },
   footerLoader: {
